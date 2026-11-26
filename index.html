@@ -23,6 +23,9 @@
   --shu: #d3533f;
   --amber: #8a5a00;
   --amber-soft: #fcf0d6;
+  --fun-bg: #f4effb;
+  --fun-line: #e3d8f4;
+  --fun-ink: #7752a8;
   --done: #a6aebd;
   --hero-top: #d9e7f7;
   --hero-bot: #f4f8fd;
@@ -51,7 +54,7 @@
   :root:not([data-theme="light"]) {
     --bg: #131a29; --surface: #1b2438; --ink: #e8edf6; --muted: #a0abc0; --line: #2c3752;
     --accent: #a6bdf0; --accent-ink: #13203f; --accent-soft: #24314f; --shu: #f08371;
-    --amber: #f0c060; --amber-soft: #3a2e14; --done: #66708a;
+    --amber: #f0c060; --amber-soft: #3a2e14; --fun-bg: #29243d; --fun-line: #3e355e; --fun-ink: #c8b2f2; --done: #66708a;
     --hero-top: #1d2a4a; --hero-bot: #283a63; --hero-ink: #f0f4fb; --snow: 255, 255, 255; --fuji: #3a5084; --fuji-cap: #e9eff9; --fuji-near: #31446f; --sun: #c9604f;
     --kobe: #7db0e6; --kinosaki: #6ccbc5; --tango: #78c896; --osaka: #f29c68; --uji: #b0cd6c; --nara: #d0ad86; --home: #aeb2d0;
     color-scheme: dark;
@@ -60,7 +63,7 @@
 :root[data-theme="dark"] {
   --bg: #131a29; --surface: #1b2438; --ink: #e8edf6; --muted: #a0abc0; --line: #2c3752;
   --accent: #a6bdf0; --accent-ink: #13203f; --accent-soft: #24314f; --shu: #f08371;
-  --amber: #f0c060; --amber-soft: #3a2e14; --done: #66708a;
+  --amber: #f0c060; --amber-soft: #3a2e14; --fun-bg: #29243d; --fun-line: #3e355e; --fun-ink: #c8b2f2; --done: #66708a;
   --hero-top: #1d2a4a; --hero-bot: #283a63; --hero-ink: #f0f4fb; --snow: 255, 255, 255; --fuji: #3a5084; --fuji-cap: #e9eff9; --fuji-near: #31446f; --sun: #c9604f;
   --kobe: #7db0e6; --kinosaki: #6ccbc5; --tango: #78c896; --osaka: #f29c68; --uji: #b0cd6c; --nara: #d0ad86; --home: #aeb2d0;
   color-scheme: dark;
@@ -107,7 +110,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Day strip: train tickets */
 .strip { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-.strip-inner { display: flex; gap: 7px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.strip-row { display: flex; align-items: center; gap: 6px; }
+.strip-inner { flex: 1; min-width: 0; display: flex; gap: 7px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.arrow { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.arrow:disabled { opacity: 0.35; cursor: default; }
 .strip-inner::-webkit-scrollbar { display: none; }
 .chip { position: relative; flex: 0 0 auto; display: grid; gap: 1px; text-align: center; min-width: 66px; padding: 7px 12px 8px; border-radius: 6px;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
@@ -173,6 +180,9 @@ ol.stops { list-style: none; margin: 0; padding: 8px 14px; display: grid; backgr
 .tag.check { border: 1px solid var(--line); color: var(--muted); }
 .tag.optional { border: 1px dashed var(--muted); color: var(--muted); }
 
+.fun { margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; background: var(--fun-bg); border: 1px solid var(--fun-line); }
+.fun h3 { margin: 0 0 4px; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--fun-ink); }
+.fun p { margin: 0; font-size: 0.92rem; color: var(--ink); }
 .photos { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
 .photos h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
 .photos h3 .jp { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.12em; margin-left: 6px; }
@@ -221,7 +231,7 @@ footer { color: var(--muted); font-size: 0.78rem; padding-block: 0 32px; }
   </div>
   <div class="nami" aria-hidden="true"></div>
 </header>
-<nav class="strip" aria-label="Days"><div class="wrap"><div class="strip-inner" id="strip" role="tablist"></div></div></nav>
+<nav class="strip" aria-label="Days"><div class="wrap strip-row"><button class="arrow" id="prevDay" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="strip-inner" id="strip" role="tablist"></div><button class="arrow" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></nav>
 <div class="wrap" id="pickerWrap"></div>
 <main class="wrap" id="main"></main>
 <footer class="wrap" id="foot"></footer>
@@ -429,6 +439,21 @@ const ALBUMS = {
   d13: TRIP_FOLDER, d14: TRIP_FOLDER, d15: TRIP_FOLDER, d16: TRIP_FOLDER, d17: TRIP_FOLDER, d18: TRIP_FOLDER, d19: TRIP_FOLDER,
   d20: TRIP_FOLDER, d21: TRIP_FOLDER, d22: TRIP_FOLDER, d23: TRIP_FOLDER, d24: TRIP_FOLDER, d25: TRIP_FOLDER
 };
+const FUN = {
+ "d13": "Kobe was one of the first ports Japan opened to foreign trade, in 1868, after more than 200 years of being mostly closed to the outside world. Merchants from Britain, Germany, America and China moved in, and the city set aside a grid of streets for them: the Former Foreign Settlement you'll walk through today. The Chinese traders lived just next door, which grew into Nankinmachi, one of Japan's three big Chinatowns. Foreign residents also brought new hobbies with them: a British merchant built Japan's very first golf course on Mount Rokko, the hills behind Kobe, in 1903.",
+ "d14": "Kobe is said to be the birthplace of jazz in Japan: the country's first professional jazz band played here in 1923, helped by the port and its foreign sailors bringing in records. After the war, jazz kissa became popular all over Japan. These are cafés where people come mainly to listen to records on very good speakers, often quietly, because records and stereos were too expensive to own at home. Jam Jam is one of these, so keep your voice low and let the music play. Kobe still holds a big street jazz festival in Kitano every October.",
+ "d15": "Kobe is one of Japan's bread capitals. When foreigners settled here after 1868, they needed bread, so German, French and British bakers opened shops, and locals soon fell in love with Western-style bread too. Today Kobe regularly ranks at or near the top of Japan's national surveys for how much each household spends on bread. That's why the city is full of famous bakeries like Flower Bakery and Comme Chinois. Japan's favourite loaf is shokupan: a soft, fluffy, slightly sweet milk bread, eaten thickly sliced and toasted.",
+ "d16": "Kinosaki has a saying: the station is the front gate, the streets are the corridors, the inns are the guest rooms, and the public baths are the bathrooms. In other words, the whole town works like one big ryokan. Instead of staying in their hotel, guests change into yukata and wooden geta sandals and hop between the seven public baths. Most ryokan give guests a pass that gets them into all seven for free, so ask at Yamamotoya. Listen out in the evening for the clip-clop of geta on the stone streets.",
+ "d17": "Amanohashidate is one of Japan's Three Great Views, a list made by a scholar in 1643 (the other two are Matsushima and Miyajima). The name means \"bridge to heaven\". It's a 3.6 km strip of sand covered in thousands of pine trees, made naturally by sea currents over thousands of years. The local tradition is matanozoki: at View Land, turn your back to the sea, bend over and look at the sandbar between your legs. Upside down, the sandbar looks like a bridge floating up into the sky.",
+ "d18": "Ine has about 230 funaya: wooden boathouses built right at the edge of the water all around the bay. The ground floor is a garage where fishermen park their boats straight from the sea, and the upper floor was for storage and drying fishing gear. Today many upper floors are homes or guesthouses. The houses can sit so low because Ine Bay is unusually calm: it faces south and is sheltered by a small island, and the tide only rises and falls by about 50 cm. In 2005 Ine became the first fishing village in Japan protected as a historic district.",
+ "d19": "You'll arrive at the Hankyu Department Store in Umeda, which opened in 1929 as the world's first department store built right on top of a train station. Its founder, Kobayashi Ichizo, ran the Hankyu railway and wanted to give people more reasons to ride his trains. So he built a store at the terminal, housing estates along the lines, and even the Takarazuka Revue, an all-female musical theatre, at the end of one line. Train companies all over Japan copied his idea, which is why so many big stations have department stores above them today.",
+ "d20": "Check a 10-yen coin: the building on the back is Byodo-in's Phoenix Hall in Uji. It was built in 1053 by a powerful noble family, and its reflection in the pond was meant to look like the Buddhist paradise. In Fushimi, the name was once written with characters meaning \"hidden water\", because of its rich underground springs. That soft water makes a smooth, gentle sake, nicknamed onna-zake (\"women's sake\"). Kobe's Nada district uses harder water for a sharper otoko-zake (\"men's sake\"), so you'll have tried both regions' rivals on this trip.",
+ "d21": "Amerikamura (\"America Village\", or Amemura for short) got its name in the 1970s, when young people opened shops in old warehouses here selling jeans, T-shirts and vintage clothes shipped in from America's West Coast. Back then, American casual fashion was hard to find in Japan, so the area quickly became the place for Osaka's young people to shop and hang out, and the nickname stuck. Look up for the small copy of the Statue of Liberty standing on top of one of the buildings. The heart of the area is Sankaku Koen (Triangle Park), a small concrete square where people meet, sit on the steps and eat takoyaki.",
+ "d22": "Nara was Japan's capital from 710 to 784, before the capital moved to Kyoto. The Great Buddha in Todai-ji is about 15 metres tall, and its hall is one of the largest wooden buildings in the world, even though the current one, rebuilt in 1709, is only about two-thirds the size of the original. Nara's 1,000-plus deer are protected and seen as messengers of the gods. Bow to a deer and many will bow back, usually because they're hoping for a shika senbei cracker (about 200 yen). Hide the crackers until you're ready, or they'll nibble your bags.",
+ "d23": "Your 2pm lunch spot, Kyomachibori Nakamura, is listed in the Michelin Guide with a Bib Gourmand. The Bib Gourmand is Michelin's award for restaurants serving excellent food at a reasonable price, named after Bibendum, the Michelin Man. Nakamura serves tonkatsu as a course: one piece at a time from different cuts of pork, like fillet, shoulder and loin, so you can taste the difference between them. The pork is fried gently in lard at a low temperature, then rested so it finishes cooking in its own heat, which keeps it very juicy. The meal ends with a katsudon (pork cutlet on rice) or minced-cutlet curry.",
+ "d24": "Christmas isn't a public holiday in Japan, and Christmas Eve is a night for couples and friends rather than family. Two treats are a must. The first is strawberry shortcake, whose red and white colours are lucky, celebratory colours in Japan. The second is fried chicken from KFC, a habit that started with a 1974 advertising campaign called \"Kentucky for Christmas!\". Families order their chicken weeks ahead. While you're in Dotonbori, look for the giant Glico running man sign, which has been an Osaka landmark since 1935.",
+ "d25": "Kansai International Airport sits on an artificial island in Osaka Bay, about 5 km from the shore, built because there was no room for a big airport on land. It opened in 1994, and its terminal, designed by the architect Renzo Piano, is about 1.7 km long, one of the longest airport buildings in the world. The island is slowly sinking a few centimetres each year, so engineers keep raising the sea walls. The airport is also famous for its claim that it has never lost a single piece of checked luggage."
+};
 const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
 const PEOPLE = [
@@ -611,6 +636,7 @@ function renderDay(d) {
             ${me ? `<span class="progress">${mineDone}/${d.stops.length} done by ${esc(person(me).name)}</span>` : ''}</div>
         </div>
       </div>
+      ${FUN[d.id] ? `<aside class="fun"><h3>Fun fact</h3><p>${esc(FUN[d.id])}</p></aside>` : ''}
       ${routeHTML}
       <ol class="stops">${rows}</ol>
       ${photosHTML(d)}
@@ -651,8 +677,20 @@ meBtn.addEventListener('click', () => { pickerOpen = !pickerOpen; renderPicker()
 
 let current = null;
 const VIEWS = DAYS.map(d => d.id).concat(['prep']);
+const prevBtn = document.getElementById('prevDay');
+const nextBtn = document.getElementById('nextDay');
+function toDayTop() {
+  const bar = document.querySelector('.strip');
+  const y = main.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 8;
+  if (window.scrollY > y) window.scrollTo(0, y);
+}
+prevBtn.addEventListener('click', () => { const i = VIEWS.indexOf(current); if (i > 0) { go(VIEWS[i - 1]); toDayTop(); } });
+nextBtn.addEventListener('click', () => { const i = VIEWS.indexOf(current); if (i < VIEWS.length - 1) { go(VIEWS[i + 1]); toDayTop(); } });
 function render(v) {
   current = v;
+  const vi = VIEWS.indexOf(v);
+  prevBtn.disabled = vi <= 0;
+  nextBtn.disabled = vi >= VIEWS.length - 1;
   strip.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-selected', c.dataset.v === v ? 'true' : 'false'));
   if (v === 'prep') renderPrep(); else renderDay(DAYS.find(d => d.id === v));
 }
