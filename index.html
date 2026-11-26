@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kansai Winter Trip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: pale winter-sky hero with falling snow and a wave border; sticky train-ticket day chips; each day drawn as a rail line of stops; four bunny travellers tick stops together. */
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --ink: #1f2a44;
+  --muted: #637089;
+  --line: #e2e7f0;
+  --accent: #3a5a9e;
+  --accent-ink: #ffffff;
+  --accent-soft: #eaf0fa;
+  --shu: #d3533f;
+  --amber: #8a5a00;
+  --amber-soft: #fcf0d6;
+  --done: #a6aebd;
+  --hero-top: #d9e7f7;
+  --hero-bot: #f4f8fd;
+  --hero-ink: #1f2f5a;
+  --snow: 120, 150, 205;
+  --fuji: #b7cbe7;
+  --fuji-cap: #ffffff;
+  --fuji-near: #cfdcef;
+  --sun: #f2a08f;
+  --kobe: #3d7fc0;
+  --kinosaki: #2a9a93;
+  --tango: #3a9a66;
+  --osaka: #d46a2a;
+  --uji: #6f9530;
+  --nara: #9a7550;
+  --home: #747aa0;
+  --p-shan: #f2a9c0;
+  --p-momo: #5d97da;
+  --p-jojo: #efc43e;
+  --p-gui: #60ad78;
+  --font-display: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131a29; --surface: #1b2438; --ink: #e8edf6; --muted: #a0abc0; --line: #2c3752;
+    --accent: #a6bdf0; --accent-ink: #13203f; --accent-soft: #24314f; --shu: #f08371;
+    --amber: #f0c060; --amber-soft: #3a2e14; --done: #66708a;
+    --hero-top: #1d2a4a; --hero-bot: #283a63; --hero-ink: #f0f4fb; --snow: 255, 255, 255; --fuji: #3a5084; --fuji-cap: #e9eff9; --fuji-near: #31446f; --sun: #c9604f;
+    --kobe: #7db0e6; --kinosaki: #6ccbc5; --tango: #78c896; --osaka: #f29c68; --uji: #b0cd6c; --nara: #d0ad86; --home: #aeb2d0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131a29; --surface: #1b2438; --ink: #e8edf6; --muted: #a0abc0; --line: #2c3752;
+  --accent: #a6bdf0; --accent-ink: #13203f; --accent-soft: #24314f; --shu: #f08371;
+  --amber: #f0c060; --amber-soft: #3a2e14; --done: #66708a;
+  --hero-top: #1d2a4a; --hero-bot: #283a63; --hero-ink: #f0f4fb; --snow: 255, 255, 255; --fuji: #3a5084; --fuji-cap: #e9eff9; --fuji-near: #31446f; --sun: #c9604f;
+  --kobe: #7db0e6; --kinosaki: #6ccbc5; --tango: #78c896; --osaka: #f29c68; --uji: #b0cd6c; --nara: #d0ad86; --home: #aeb2d0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--hero-top), var(--hero-bot)); color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 22px); }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-inner { position: relative; z-index: 1; padding-block: 0 36px; display: flex; align-items: flex-start; gap: 12px; }
+.hero-text { flex: 1; min-width: 0; }
+.jp-title { font-family: var(--font-mincho); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.35em; margin: 0 0 4px; opacity: 0.8; }
+.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; line-height: 1.15; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.hero-sub { margin: 6px 0 0; font-size: 0.86rem; opacity: 0.8; }
+.me-btn { flex: none; display: grid; justify-items: center; gap: 2px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.me-btn .av { width: 48px; height: 48px; }
+.me-btn span { font-size: 0.72rem; font-weight: 600; }
+.fuji { position: absolute; right: -8px; bottom: 10px; width: min(64%, 380px); height: auto; pointer-events: none; display: block; }
+.nami { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%237a9cd0' stroke-opacity='0.55' stroke-width='1.3'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 40px 20px; background-repeat: repeat-x; background-position: bottom center; }
+
+/* Bunnies */
+.av { display: block; border-radius: 50%; }
+.who { display: flex; align-items: center; }
+.who .av { width: 22px; height: 22px; border: 2px solid var(--surface); margin-left: -6px; }
+.who .av:first-child { margin-left: 0; }
+
+/* Traveller picker */
+.picker { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.picker h3 { margin: 0 0 2px; font-family: var(--font-display); font-size: 1.05rem; }
+.picker p { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.person { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; border: 2px solid transparent; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; text-align: center; }
+.person .av { width: 52px; height: 52px; }
+.person b { font-size: 0.86rem; line-height: 1.2; }
+.person small { color: var(--muted); font-size: 0.72rem; line-height: 1.2; }
+.person[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.status { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+/* Day strip: train tickets */
+.strip { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.strip-inner { display: flex; gap: 7px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.strip-inner::-webkit-scrollbar { display: none; }
+.chip { position: relative; flex: 0 0 auto; display: grid; gap: 1px; text-align: center; min-width: 66px; padding: 7px 12px 8px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 5px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat; }
+.chip .dsub { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.chip .dnum { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; border-block: 1px dashed var(--line); padding-block: 1px; }
+.chip .city { color: var(--c, var(--muted)); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.chip[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.chip[aria-selected="true"]::after { content: ""; position: absolute; top: 5px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--shu); }
+.chip.prep .dnum { font-size: 0.95rem; }
+.chip:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding-block: 20px 48px; }
+
+/* Day heading with a hanko stamp */
+.dayhead { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.hanko { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--shu); color: var(--shu);
+  font-family: var(--font-mincho); font-weight: 700; font-size: 1.45rem; line-height: 1; display: grid; place-items: center; transform: rotate(-8deg); }
+.dh-text { min-width: 0; display: grid; gap: 4px; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c, var(--muted)); }
+.eyebrow .jp { font-family: var(--font-display); letter-spacing: 0.15em; text-transform: none; margin-left: 4px; }
+.dayhead h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.stay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.88rem; color: var(--muted); }
+.stay a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.progress { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.route { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 6px; padding: 11px 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.route svg { width: 16px; height: 16px; }
+.route-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 0 0 10px; }
+
+/* Stops as stations on a rail line */
+ol.stops { list-style: none; margin: 0; padding: 8px 14px; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.stop { display: grid; grid-template-columns: 54px 18px 1fr; gap: 0 10px; padding-block: 11px; }
+.time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.82rem; color: var(--ink); padding-top: 2px; text-align: right; }
+.rail { position: relative; }
+.rail::before { content: ""; position: absolute; left: 50%; top: -11px; bottom: -11px; width: 3px; transform: translateX(-50%); background: var(--c); border-radius: 2px; }
+.stop:first-child .rail::before { top: 10px; }
+.stop:last-child .rail::before { bottom: auto; height: 21px; }
+.stop:only-child .rail::before { display: none; }
+.rail::after { content: ""; position: absolute; left: 50%; top: 5px; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: var(--surface); border: 3px solid var(--c); box-sizing: border-box; }
+.transit .rail::before { background: repeating-linear-gradient(180deg, var(--c) 0 5px, transparent 5px 9px); }
+.transit .rail::after { width: 10px; height: 10px; border-width: 2px; top: 7px; }
+.stop.done .rail::after { background: var(--c); }
+.body { min-width: 0; display: grid; gap: 6px; }
+.row1 { display: flex; align-items: flex-start; gap: 8px; }
+.name { flex: 1; min-width: 0; font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.transit .name { font-weight: 500; color: var(--muted); }
+.transit .time { font-weight: 500; color: var(--muted); }
+.desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.map { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.map svg { width: 13px; height: 13px; flex: 0 0 auto; }
+.tick { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.tick svg { width: 14px; height: 14px; }
+.tick[aria-pressed="true"] { background: var(--mine, var(--done)); border-color: var(--mine, var(--done)); color: #ffffff; }
+.tick:disabled { cursor: default; opacity: 0.5; }
+.stop.done .name, .stop.done .desc { color: var(--done); }
+.stop.done .name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.tag.booked { background: var(--shu); color: #ffffff; }
+.tag.book { background: var(--amber-soft); color: var(--amber); }
+.tag.check { border: 1px solid var(--line); color: var(--muted); }
+.tag.optional { border: 1px dashed var(--muted); color: var(--muted); }
+
+.notes { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); }
+.notes h3 { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+.notes h3 .jp { font-family: var(--font-display); letter-spacing: 0.15em; margin-right: 6px; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.9rem; }
+
+.daynav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.daynav button { font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.daynav button[hidden] { display: none !important; }
+
+.preplist { list-style: none; margin: 0; padding: 4px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.preplist li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; padding-block: 11px; border-top: 1px solid var(--line); }
+.preplist li:first-child { border-top: 0; }
+.preplist .ptext { min-width: 0; }
+.preplist .ptext b { display: block; font-weight: 600; }
+.preplist .ptext span { color: var(--muted); font-size: 0.88rem; }
+.preplist li.done .ptext b, .preplist li.done .ptext span { color: var(--done); }
+.prepgroup { font-family: var(--font-display); font-size: 1.05rem; margin: 22px 0 8px; }
+footer { color: var(--muted); font-size: 0.78rem; padding-block: 0 32px; }
+@media (prefers-reduced-motion: no-preference) { .chip, .tick, .map, .person { transition: background-color .15s, color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="fuji" viewBox="0 0 300 110" aria-hidden="true">
+    <path d="M0 110 C58 88 96 58 121 33 L135 25 L165 25 L179 33 C204 58 242 88 300 110 Z" style="fill: var(--fuji)"/>
+    <path d="M121 33 L135 25 L165 25 L179 33 C185.5 40 192 46.5 197.5 52.5 L191 51 L185 58.5 L177 50.5 L169 59.5 L160.5 51.5 L150 61 L139.5 51.5 L131 59.5 L123 50.5 L115 58.5 L109 51 L102.5 52.5 C108 46.5 114.5 40 121 33 Z" style="fill: var(--fuji-cap)"/>
+    <path d="M0 110 C40 98 70 92 110 95 C150 98 180 90 220 92 C255 94 280 100 300 104 L300 110 Z" style="fill: var(--fuji-near)"/>
+  </svg>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="jp-title" lang="ja">関西 冬の旅</p>
+      <h1>Kansai Winter Trip</h1>
+      <p class="hero-sub">13–25 Dec 2026 · Kobe · Kinosaki · Amanohashidate · Osaka · Uji · Nara</p>
+    </div>
+    <button class="me-btn" id="meBtn" aria-label="Choose who you are"></button>
+  </div>
+  <div class="nami" aria-hidden="true"></div>
+</header>
+<nav class="strip" aria-label="Days"><div class="wrap"><div class="strip-inner" id="strip" role="tablist"></div></div></nav>
+<div class="wrap" id="pickerWrap"></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// Stop fields: t time, n name, d details, q map search, tag (booked|book|check|optional), more [[label, query]], tr (transit row)
+const DAYS = [
+{ id:"d13", num:13, dow:"Sun", city:"Kobe", c:"--kobe", title:"Arrival, flea market, Chinatown, waterfront",
+  stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
+  stops:[
+   {t:"10:15am", n:"Land at Kansai Airport (Scoot TR880)", d:"Airport Limousine bus to Kobe Sannomiya, about 1 hour, ¥2,200 per person.", tr:1},
+   {t:"12:15pm", n:"Drop luggage at the hotel", d:"About 8 min walk from the Sannomiya bus stop.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
+   {t:"12:45pm", n:"Quick lunch", d:"Onigiri or a sandwich from a convenience store or bakery near the hotel."},
+   {t:"1:15pm", n:"Kobe Nominoichi flea market", d:"Motomachi 4-chome. Hanshin Line from Sannomiya to Nishi-Motomachi, about 5 min.", q:"Motomachi 4-chome shopping street Kobe", tag:"check"},
+   {t:"3:15pm", n:"Lima Coffee", d:"Sakaemachi-dori 3-2-6, a few minutes east.", q:"LIMA COFFEE 神戸市中央区栄町通3-2-6"},
+   {t:"4:00pm", n:"Nankinmachi (Chinatown)", d:"Snacks, such as pork buns at Roshoki. Then walk through the Former Foreign Settlement.", q:"Nankinmachi Kobe", ql:"Nankinmachi", more:[["Roshoki","Roshoki Kobe Nankinmachi"],["Former Settlement","Kobe Former Foreign Settlement"]]},
+   {t:"4:45pm", n:"Meriken Park at sunset", d:"BE KOBE monument and Port Tower.", q:"Meriken Park Kobe"},
+   {t:"5:15pm", n:"TOTTEI ABC Christmas Market", d:"About 10 min walk east of Meriken Park.", q:"TOTTEI PARK Kobe", tag:"check"},
+   {t:"7:00pm", n:"Dinner at Uobei Sannomiya Kumoi-dori", d:"Conveyor-belt sushi. About 15 min walk back to Sannomiya.", q:"Uobei Sannomiya Kumoi-dori"}
+  ],
+  notes:["Check the flea market hours and the Christmas market's Sunday hours."] },
+
+{ id:"d14", num:14, dow:"Mon", city:"Kobe", c:"--kobe", title:"Tor Road, Former Settlement, Otsunaka-dori",
+  stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
+  stops:[
+   {t:"8:00am", n:"Breakfast at Nishimura Coffee", d:"Sannomiya branch, opens 8am.", q:"Nishimura Coffee Sannomiya"},
+   {t:"9:00am", n:"Collect Kinosaki train tickets", d:"At JR Sannomiya. Ask if you can board the Hamakaze 1 at Sannomiya, and what time it leaves there.", q:"JR Sannomiya Station"},
+   {t:"11:00am", n:"Tor Road and Sannomiya side streets", d:"Haberdashery and Tanagocolotus Kobe (Kensho Bldg).", q:"Tor Road Kobe", ql:"Tor Road", more:[["Tanagocolotus","Tanagocolotus Kobe"]]},
+   {t:"12:00pm", n:"Junk Shop", d:"Kitanagasa-dori 3-11-15, just north of Motomachi station.", q:"神戸市中央区北長狭通3-11-15"},
+   {t:"12:30pm", n:"Danton and Grapefruit Moon", d:"Walk south under the tracks into the Former Settlement.", q:"DANTON KOBE", ql:"Danton", more:[["Grapefruit Moon","GRAPEFRUIT MOON 神戸元町"]]},
+   {t:"1:15pm", n:"Lunch at Café & Bar Anthem", d:"Kaigandori 2-3-7, 4F. Known for its cheesecake.", q:"cafe&bar anthem 神戸市中央区海岸通2-3-7"},
+   {t:"2:30pm", n:"Taoca Coffee", d:"Sakaemachi-dori 2-7-7, a 2-min walk.", q:"TAOCA COFFEE 神戸元町店"},
+   {t:"3:00pm", n:"Otsunaka-dori vintage shops", d:"Not Too Shabby and TROA.", q:"乙仲通 神戸"},
+   {t:"4:30pm", n:"Jam Jam jazz kissa", d:"Motomachi-dori 1-7-2, B1. Vinyl jazz and coffee. About 10 min walk back to Sannomiya.", q:"JAM JAM 神戸市中央区元町通1-7-2"}
+  ],
+  notes:["Many small shops close on Mondays. Check Junk Shop, Danton, Grapefruit Moon, Tanagocolotus, Not Too Shabby and TROA.","If several are closed, swap shopping with Tuesday. Taoca is closed on Tuesdays, so drop it if you swap."] },
+
+{ id:"d15", num:15, dow:"Tue", city:"Kobe", c:"--kobe", title:"Sion lunch, Kitano, Nunobiki Herb Garden",
+  stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
+  stops:[
+   {t:"Morning", n:"Forward luggage to Hotel Vischio Osaka", d:"At the front desk. Keep 1 suitcase and 1 duffle bag with clothes for 3 days."},
+   {t:"8–9am", n:"Breakfast: pick one", d:"Parufam in Nagata (opens 9am, about 15 min west by train), Hanikuma grilled fish (1 min from hotel, 8am), or Dorsia retro café (8am).", q:"ぱるふあん 神戸市長田区北町2-63", ql:"Parufam", more:[["Hanikuma","Hanikuma Sannomiya"],["Dorsia","DORSIA 神戸市中央区旭通3-1-29"]]},
+   {t:"11:30am", n:"Lunch at Sion Curry", d:"Motomachi-dori 5-2-18, near Nishi-Motomachi. Arrive at opening to avoid the queue. Closed Mondays.", q:"シオン 神戸市中央区元町通5-2-18"},
+   {t:"1:00pm", n:"Flower Bakery", d:"Nakayamate-dori 1-22-2. Buy shokupan for tomorrow's train. If sold out, use Comme Chinois.", q:"神戸市中央区中山手通1-22-2", ql:"Flower Bakery", more:[["Comme Chinois","Comme Chinois Kobe"]]},
+   {t:"1:30pm", n:"Kitano Ijinkan-gai", d:"Weathercock House and a café in one of the old houses.", q:"Weathercock House Kobe Kitano"},
+   {t:"3:00pm", n:"Nunobiki Herb Garden + Christmas market", d:"Walk 10–15 min east to the Shin-Kobe Ropeway. ¥3,300 round trip including entry. Stay for sunset and the lights.", q:"Shin-Kobe Ropeway Sanroku Station"},
+   {t:"Evening", n:"Voice Kissa", d:"Center Plaza West, 2F, Sannomiyacho 2-11. A few minutes from the hotel.", q:"センタープラザ西館 神戸市中央区三宮町2-11", tag:"check"}
+  ],
+  notes:["Voice Kissa hours unconfirmed."] },
+
+{ id:"d16", num:16, dow:"Wed", city:"Kinosaki", c:"--kinosaki", title:"Kinosaki Onsen: canal, ropeway, onsen",
+  stay:["Kinosaki Yamamotoya (breakfast & dinner)","Kinosaki Yamamotoya"],
+  stops:[
+   {t:"8:13am", n:"Limited Express Hamakaze 1", d:"From JR Kobe at 8:13am (or Sannomiya a few minutes earlier, if the JR counter said yes). About 2h30, direct.", tr:1},
+   {t:"~10:45am", n:"Arrive at Kinosaki Onsen Station", d:"Free ryokan shuttle, or walk 8–10 min. Leave luggage at reception.", q:"Kinosaki Onsen Station"},
+   {t:"11:00am", n:"Otani River canal and old streets", d:"Bridges, willow-lined canal, craft and souvenir shops.", q:"Otani River Kinosaki Onsen"},
+   {t:"12:30pm", n:"Lunch: handmade soba or Tajima beef", d:"One option is 369 Soba. Check its opening for the day.", q:"Kinosaki soba", tag:"check"},
+   {t:"1:45pm", n:"Kinosaki Ropeway", d:"Up Mt Daishi, about 7 min each way. Stop at Onsenji if time permits. If foggy or suspended, browse shops and cafés instead.", q:"Kinosaki Ropeway"},
+   {t:"3:30pm", n:"Check in at Yamamotoya", d:"The private outdoor bath needs advance reservation.", q:"Kinosaki Yamamotoya", tag:"book"},
+   {t:"4:00pm", n:"Goshono-yu", d:"Open on Wednesdays (Ichi-no-yu and Mandara-yu are usually closed Wednesdays). Then a yukata stroll as the streets light up.", q:"Goshono-yu Kinosaki"},
+   {t:"6:30pm", n:"Dinner at Yamamotoya", d:"Included in your stay."},
+   {t:"Night", n:"Jizo-yu, or a quiet canal walk", d:"Near the station end of town.", q:"Jizo-yu Kinosaki", tag:"optional"}
+  ] },
+
+{ id:"d17", num:17, dow:"Thu", city:"Amanohashidate", c:"--tango", title:"To Amanohashidate",
+  stay:["Fairfield by Marriott Kyoto Amanohashidate","Fairfield by Marriott Kyoto Amanohashidate"],
+  stops:[
+   {t:"12:37pm", n:"Train: Kinosaki → Toyooka → Amanohashidate", d:"Relaxed option: leave 12:37pm, change at Toyooka 1:00pm, arrive 2:18pm. Check the timetable before travelling.", tr:1, tag:"check"},
+   {t:"2:18pm", n:"Lockers at Amanohashidate Station", d:"Buy the sightseeing pass.", q:"Amanohashidate Station"},
+   {t:"2:30pm", n:"Late lunch and coffee", d:"Joujou Coffee, near the station.", q:"Amanohashidate Joujou coffee"},
+   {t:"3:15pm", n:"Amanohashidate View Land", d:"Panoramic view of the sandbar.", q:"Amanohashidate View Land"},
+   {t:"4:15pm", n:"Walk along the sandbar", d:"As far as daylight allows (sunset about 4:50pm).", q:"Amanohashidate sandbar"},
+   {t:"5:00pm", n:"Collect luggage, taxi to the hotel", q:"Fairfield by Marriott Kyoto Amanohashidate"}
+  ] },
+
+{ id:"d18", num:18, dow:"Fri", city:"Ine", c:"--tango", title:"Ine fishing village",
+  stay:["Fairfield by Marriott Kyoto Amanohashidate","Fairfield by Marriott Kyoto Amanohashidate"],
+  stops:[
+   {t:"9:43am", n:"Earliest bus to Ine", d:"See the 'Bus to Ine' tab in your sheet for times.", tr:1},
+   {t:"Day", n:"Ine Funaya boathouses", d:"Wander the bay of boathouses.", q:"Ine Funaya"},
+   {t:"3:50pm", n:"Last bus out of Ine", d:"Don't miss it.", tr:1, tag:"check"}
+  ] },
+
+{ id:"d19", num:19, dow:"Sat", city:"Osaka", c:"--osaka", title:"Arrive in Osaka, Umeda evening",
+  stay:["Hotel Vischio Osaka by Granvia","Hotel Vischio Osaka by Granvia"],
+  stops:[
+   {t:"12:30pm", n:"Bus to Osaka", d:"From Kisenba Minato Kan bus stop, 1 min from the hotel. E-ticket in the email from Japan Bus Online.", tag:"booked", tr:1},
+   {t:"2:58pm", n:"Arrive at Osaka Hankyu Dept Store", d:"Short train or walk to the hotel.", tr:1},
+   {t:"4:00pm", n:"Check in to Hotel Vischio", q:"Hotel Vischio Osaka by Granvia"},
+   {t:"4:30pm", n:"Bijumam and Kiddy Land", d:"Bijumam is on level 2 of Lucua 1100, next to the hotel. Kiddy Land is in Hankyu Sanbangai.", q:"LUCUA 1100 Osaka", ql:"Lucua 1100", more:[["Kiddy Land","Kiddy Land Umeda"]]},
+   {t:"5:30pm", n:"disk union Osaka and Jazz Records Seeed", d:"Doyamacho, about 10 min walk. Seeed: Suzuki Bldg #202, Doyamacho 14-29, closes 8pm.", q:"大阪市北区堂山町14-29", ql:"Seeed", more:[["disk union","disk union 大阪店"]]},
+   {t:"7:00pm", n:"Dinner around Umeda"},
+   {t:"Evening", n:"Kafka listening bar", d:"At Patina Osaka, about 10 min on the Tanimachi Line. Skip if tired.", q:"Patina Osaka", tag:"optional"}
+  ] },
+
+{ id:"d20", num:20, dow:"Sun", city:"Uji · Fushimi", c:"--uji", title:"Uji matcha and Fushimi sake",
+  stay:["Hotel Vischio Osaka by Granvia","Hotel Vischio Osaka by Granvia"],
+  stops:[
+   {t:"8:45am", n:"Train to Uji", d:"Midosuji Line Umeda → Yodoyabashi (2 stops), Keihan Limited Express → Chushojima, Keihan Uji Line → Keihan Uji. Arrive about 10am.", tr:1},
+   {t:"10:00am", n:"Tsuen Tea", d:"Japan's oldest tea shop (1160), at the foot of Uji Bridge.", q:"Tsuen Tea Uji"},
+   {t:"10:20am", n:"Ujigami Shrine", d:"Small UNESCO-listed shrine.", q:"Ujigami Shrine"},
+   {t:"10:50am", n:"Asahiyaki pottery", d:"400-year-old kiln. Tea bowls and cups. No reservation needed on Sundays.", q:"Asahiyaki Uji"},
+   {t:"11:30am", n:"Lunch on Byodo-in Omotesando", d:"Matcha soba. Eat early to beat the Sunday queues.", q:"Byodoin Omotesando"},
+   {t:"12:30pm", n:"Matcha street browsing", d:"Masuda Chaho soft serve by the temple gate, matcha dango, tea goods.", q:"Masuda Chaho Uji"},
+   {t:"1:15pm", n:"Nakamura Tokichi and Itohkyuemon", d:"Via Uji-bashi-dori Shotengai. Matcha jelly or tea at Tokichi (expect a queue), then stock up at Itohkyuemon.", q:"Nakamura Tokichi Honten Uji", ql:"Nakamura Tokichi", more:[["Itohkyuemon","Itohkyuemon Uji Honten"]]},
+   {t:"2:30pm", n:"Keihan Uji → Chushojima", d:"Walk back over Uji Bridge, about 15 min by train.", tr:1},
+   {t:"3:00pm", n:"Horikawa canal walk", d:"Follows the Jikkokubune boat route past old sake warehouses. The boat itself doesn't run in December.", q:"Fushimi Horikawa canal Jikkokubune"},
+   {t:"3:30pm", n:"Teradaya", d:"Historic inn linked to Sakamoto Ryoma, from outside.", q:"Teradaya Fushimi"},
+   {t:"3:45pm", n:"Ryoma-dori and Otesuji shopping streets", q:"Ryoma-dori Fushimi", ql:"Ryoma-dori", more:[["Otesuji","Otesuji Shotengai Fushimi"]]},
+   {t:"5:00pm", n:"Fushimi Sakagura Kouji", d:"Tasting set of 18 sakes, plus dinner from the food stalls. Alternative: Kizakura Kappa Country.", q:"Fushimi Sakagura Kouji", ql:"Sakagura Kouji", more:[["Kizakura Kappa","Kizakura Kappa Country"]], tag:"check"},
+   {t:"7:00pm", n:"Back to Umeda", d:"Keihan to Yodoyabashi, Midosuji Line to Umeda, about 45 min.", tr:1}
+  ],
+  notes:["Check Fushimi Sakagura Kouji's Sunday hours."] },
+
+{ id:"d21", num:21, dow:"Mon", city:"Osaka", c:"--osaka", title:"Kizu Market, Shitenno-ji, Amemura, Shinsaibashi",
+  stay:["Hotel Vischio Osaka by Granvia","Hotel Vischio Osaka by Granvia"],
+  stops:[
+   {t:"7:30am", n:"Osaka Kizu Wholesale Market", d:"Seafood breakfast. Midosuji Line Umeda → Daikokucho, about 12 min.", q:"Osaka Kizu Wholesale Market"},
+   {t:"9:00am", n:"Shitenno-ji Flea Market", d:"Midosuji Line to Tennoji (2 stops), walk about 12 min. Browse until about 11:30.", q:"Shitennoji Temple Osaka"},
+   {t:"12:00pm", n:"Lunch at Sobayoshi Honten", d:"Motomachi 2-9-13, Naniwa. Back at Daikokucho.", q:"そばよし本店 大阪市浪速区元町2-9-13", tag:"check"},
+   {t:"1:00pm", n:"Amerikamura vintage", d:"Vintage QOO, WARP, JAM, Pigsty, BB Amemura, Mandarake Grand Chaos. About 15 min walk north.", q:"Amerikamura Osaka", ql:"Amerikamura", more:[["Mandarake","Mandarake Grand Chaos"],["WARP","WARP アメリカ村本店"],["JAM","JAM Amerikamura"],["Pigsty","Pigsty Amemura"],["Vintage QOO","Vintage QOO Osaka"]]},
+   {t:"2:30pm", n:"Hiseki and Vox Music", d:"Hiseki: Nishi-Shinsaibashi 2-10-24, B1. Vox Music: Nishi-Shinsaibashi 1-4-17, 2F.", q:"大阪市中央区西心斎橋2-10-24", ql:"Hiseki", more:[["Vox Music","大阪市中央区西心斎橋1-4-17"]]},
+   {t:"3:30pm", n:"HOMME PLISSÉ and Osaka Norin Kaikan", d:"Shinsaibashi PARCO, then the retro boutique building in Minami-Senba.", q:"Shinsaibashi PARCO", ql:"PARCO", more:[["Norin Kaikan","Osaka Norin Kaikan"]]},
+   {t:"5:00pm", n:"Isandla Record and PeeCan", d:"Isandla: Bakuromachi 3-3-14. PeeCan: Minami-Kyuhojimachi 4-4-1. Then Midosuji Line from Hommachi to Umeda.", q:"大阪市中央区博労町3-3-14", ql:"Isandla", more:[["PeeCan","大阪市中央区南久宝寺町4-4-1"]]}
+  ],
+  notes:["A full day. Isandla and PeeCan are easy to drop if you're tired."] },
+
+{ id:"d22", num:22, dow:"Tue", city:"Nara", c:"--nara", title:"Nara day trip, move to &Here",
+  stay:["&Here Osaka Namba (from tonight)","&Here Osaka Namba"],
+  stops:[
+   {t:"8:30am", n:"Check out, drop bags at &Here", d:"Midosuji Line Umeda → Namba.", q:"&Here Osaka Namba"},
+   {t:"9:15am", n:"Kintetsu to Nara", d:"Rapid Express from Osaka-Namba to Kintetsu Nara, about 40 min.", tr:1},
+   {t:"10:00am", n:"Kofuku-ji and Sarusawa Pond", q:"Kofukuji Nara", ql:"Kofuku-ji", more:[["Sarusawa Pond","Sarusawa Pond Nara"]]},
+   {t:"10:45am", n:"Nara Park and Todai-ji", d:"Deer and the Great Buddha Hall. Quieter on a weekday.", q:"Todaiji Nara"},
+   {t:"12:30pm", n:"Lunch at Mizuya Chaya", d:"Rustic teahouse in Nara Park.", q:"Mizuya Chaya Nara", tag:"check"},
+   {t:"1:30pm", n:"Kasuga Taisha", d:"Forest approach and stone lanterns.", q:"Kasuga Taisha", tag:"optional"},
+   {t:"2:30pm", n:"Naramachi", d:"Old merchant streets, independent shops, coffee and sweets.", q:"Naramachi Nara"},
+   {t:"4:00pm", n:"SEED and SPARK", d:"Secondhand clothing and retro goods.", q:"SEED vintage Nara", ql:"SEED", more:[["SPARK","SPARK Nara retro"]], tag:"check"},
+   {t:"5:00pm", n:"Back to Osaka-Namba, check in", d:"Kintetsu Nara → Osaka-Namba, about 40 min.", tr:1},
+   {t:"7:00pm", n:"Dinner at Gyukotsuo", d:"Beef-bone ramen near Nagahoribashi, 9 counter seats.", q:"人情麺家 牛骨王"},
+   {t:"8:00pm", n:"Parfaiteria PaL", d:"Night parfaits, Higashi-Shinsaibashi. Book by phone.", q:"Parfaiteria PaL Shinsaibashi", tag:"book"},
+   {t:"9:30pm", n:"Bar Jazz", d:"Record bar, Higashi-Shinsaibashi.", q:"Bar Jazz Higashi-Shinsaibashi Osaka"}
+  ],
+  notes:["Check that Mizuya Chaya, SEED and SPARK open on Tuesdays."] },
+
+{ id:"d23", num:23, dow:"Wed", city:"Osaka", c:"--osaka", title:"Hinomaru market, Kitahama, Kyomachibori, Horie",
+  stay:["&Here Osaka Namba","&Here Osaka Namba"],
+  stops:[
+   {t:"7:00am", n:"Hinomaru antique market", d:"Osaka Gokoku Shrine. Yotsubashi Line Namba → Suminoekoen, about 20 min.", q:"Osaka Gokoku Shrine", tag:"check"},
+   {t:"10:30am", n:"Brooklyn Roasting Company Kitahama", d:"Yotsubashi Line to Higobashi, then walk about 15 min. Coffee by the river.", q:"Brooklyn Roasting Company Kitahama"},
+   {t:"12:00pm", n:"Dulton Factory Service", d:"Uchihiranomachi 1-2-4, about 15 min walk east.", q:"大阪市中央区内平野町1-2-4", tag:"check"},
+   {t:"1:30pm", n:"Head west to Kyomachibori", d:"About 25 min walk or a short taxi.", tr:1},
+   {t:"2:00pm", n:"Kyomachibori Nakamura (tonkatsu)", d:"Reservation at 2pm.", q:"Kyomachibori Nakamura tonkatsu Osaka", tag:"booked"},
+   {t:"3:15pm", n:"ULT Coffee Roaster", d:"2 min from the tonkatsu restaurant.", q:"ULT Coffee Roaster Kyomachibori"},
+   {t:"3:45pm", n:"mel coffee, Maru Ka Batsu, Orange Street", d:"Walk south through Shinmachi. Maru Ka Batsu: Kitahorie 1-5-2. Orange Street: Momotaro Jeans, ACME.", q:"大阪市西区北堀江1-5-2", ql:"Maru Ka Batsu", more:[["mel coffee","Mel Coffee Roasters 大阪市西区新町1-20-4"],["Orange Street","Orange Street Minamihorie Osaka"]]},
+   {t:"5:00pm", n:"Craft Beer Works Kamikaze", d:"Kitahorie 1-22-21. Often full, so book. About 15 min walk back to Namba.", q:"Craft Beer Works Kamikaze", tag:"book"}
+  ],
+  notes:["Confirm the Hinomaru market date on its Instagram."] },
+
+{ id:"d24", num:24, dow:"Thu", city:"Osaka", c:"--osaka", title:"Banana Record, Nakazakicho, Christmas Eve yakiniku",
+  stay:["&Here Osaka Namba","&Here Osaka Namba"],
+  stops:[
+   {t:"11:30am", n:"Banana Record Umeda", d:"Midosuji Line Namba → Umeda, about 10 min.", q:"Banana Record Umeda"},
+   {t:"12:30pm", n:"Lunch in Umeda"},
+   {t:"1:30pm", n:"Nakazakicho", d:"Nakazaki-dori street, Yama Store and green pepe (open Thursdays).", q:"Nakazakicho Osaka", ql:"Nakazakicho", more:[["Yama Store","Yama Store Nakazakicho"],["green pepe","green pepe 大阪市北区中崎3-1-12"]]},
+   {t:"4:30pm", n:"Back to Namba to rest", tr:1},
+   {t:"7:15pm", n:"Matsusaka Gyu Yakiniku", d:"Dotonbori Sennichimae outlet. Then the Christmas Eve lights along Dotonbori.", q:"Matsusaka Gyu Yakiniku Dotonbori Sennichimae", ql:"Yakiniku", tag:"booked", more:[["Dotonbori","Dotonbori Osaka"]]}
+  ] },
+
+{ id:"d25", num:25, dow:"Fri", city:"Home", c:"--home", title:"Fly home",
+  stay:["Check out of &Here","&Here Osaka Namba"],
+  stops:[
+   {t:"8:00am", n:"Leave &Here for the airport", d:"Nankai rapi:t from Namba to Kansai Airport, about 40 min.", q:"Nankai Namba Station"},
+   {t:"11:30am", n:"Scoot TR881 departs", d:"Arrives 5:30pm.", q:"Kansai International Airport", tag:"booked"}
+  ] }
+];
+
+const PREP = [
+  {g:"Book", items:[
+    ["Parfaiteria PaL","22 Dec, by phone only."],
+    ["Craft Beer Works Kamikaze","23 Dec, around 5pm."],
+    ["Yamamotoya private outdoor bath","16 Dec, limited slots."]
+  ]},
+  {g:"Check a few days before", items:[
+    ["Kobe Nominoichi flea market hours","13 Dec."],
+    ["TOTTEI Christmas Market Sunday hours","13 Dec. Your sheet lists weekday hours."],
+    ["Kobe vintage shops open on Mondays","Junk Shop, Danton, Grapefruit Moon, Tanagocolotus, Not Too Shabby, TROA."],
+    ["Hamakaze from Sannomiya","Ask at the JR counter on 14 Dec."],
+    ["Kinosaki to Amanohashidate train times","17 Dec. The 12:37pm option arrives 2:18pm."],
+    ["Fushimi Sakagura Kouji Sunday hours","20 Dec."],
+    ["Sobayoshi Monday hours","21 Dec."],
+    ["Mizuya Chaya, SEED and SPARK on Tuesday","22 Dec."],
+    ["Hinomaru market date","23 Dec, on the organiser's Instagram."],
+    ["Dulton Factory Service hours","23 Dec."]
+  ]}
+];
+
+const PEOPLE = [
+  { id: "shan", name: "Mummy", c: "--p-shan", acc: "pearls" },
+  { id: "momo", name: "Momo", c: "--p-momo", acc: "scarf" },
+  { id: "jojo", name: "Jojo", c: "--p-jojo", acc: "flower" },
+  { id: "gui", name: "Papa", c: "--p-gui", acc: "glasses" }
+];
+const PIDS = PEOPLE.map(p => p.id);
+const person = id => PEOPLE.find(p => p.id === id);
+
+// Original bunny drawings, one accessory each.
+function bunny(p) {
+  const line = '#3a3440';
+  const acc = {
+    pearls: '<circle cx="19.6" cy="49.6" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="19.1" cy="49.050000000000004" r="0.5" fill="#ffffff"/><circle cx="22.4" cy="51.6" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="21.9" cy="51.050000000000004" r="0.5" fill="#ffffff"/><circle cx="25.4" cy="53.0" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="24.9" cy="52.45" r="0.5" fill="#ffffff"/><circle cx="28.6" cy="53.9" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="28.1" cy="53.35" r="0.5" fill="#ffffff"/><circle cx="32" cy="54.2" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="31.5" cy="53.650000000000006" r="0.5" fill="#ffffff"/><circle cx="35.4" cy="53.9" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="34.9" cy="53.35" r="0.5" fill="#ffffff"/><circle cx="38.6" cy="53.0" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="38.1" cy="52.45" r="0.5" fill="#ffffff"/><circle cx="41.6" cy="51.6" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="41.1" cy="51.050000000000004" r="0.5" fill="#ffffff"/><circle cx="44.4" cy="49.6" r="1.75" fill="#fffaf0" stroke="#cbbfa8" stroke-width="0.6"/><circle cx="43.9" cy="49.050000000000004" r="0.5" fill="#ffffff"/>',
+    scarf: '<path d="M15.5 47 Q32 55 48.5 47 L48.5 52.5 Q32 60.5 15.5 52.5 Z" fill="#e2493d"/><rect x="37" y="52" width="6" height="10" rx="2" fill="#e2493d"/><path d="M37 58 h6" stroke="#b8352b" stroke-width="1"/>',
+    flower: '<g transform="translate(47 27.5)"><circle cx="0" cy="-3.6" r="2.7" fill="#ffffff"/><circle cx="3.4" cy="-1.1" r="2.7" fill="#ffffff"/><circle cx="2.1" cy="2.9" r="2.7" fill="#ffffff"/><circle cx="-2.1" cy="2.9" r="2.7" fill="#ffffff"/><circle cx="-3.4" cy="-1.1" r="2.7" fill="#ffffff"/><circle r="2.1" fill="#f08a2c"/></g>',
+    glasses: '<g fill="none" stroke="#111111" stroke-width="2.3"><circle cx="25.5" cy="38" r="5.2"/><circle cx="38.5" cy="38" r="5.2"/><path d="M30.7 37.4 Q32 36.4 33.3 37.4" stroke-width="1.8"/><path d="M20.3 37.2 L15.2 35.8 M43.7 37.2 L48.8 35.8" stroke-width="1.8"/></g>'
+  }[p.acc] || '';
+  return '<svg class="av" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<circle cx="32" cy="32" r="32" style="fill: var(' + p.c + ')"/>' +
+    '<g stroke="' + line + '" stroke-width="1.5">' +
+      '<ellipse cx="23" cy="17.5" rx="6.6" ry="12" fill="#ffffff" transform="rotate(-10 23 17.5)"/>' +
+      '<ellipse cx="41" cy="17.5" rx="6.6" ry="12" fill="#ffffff" transform="rotate(10 41 17.5)"/>' +
+    '</g>' +
+    '<ellipse cx="23" cy="18.5" rx="3" ry="8" fill="#f9c6cf" transform="rotate(-10 23 18.5)"/>' +
+    '<ellipse cx="41" cy="18.5" rx="3" ry="8" fill="#f9c6cf" transform="rotate(10 41 18.5)"/>' +
+    '<ellipse cx="32" cy="38.5" rx="18" ry="15.2" fill="#ffffff" stroke="' + line + '" stroke-width="1.5"/>' +
+    '<ellipse cx="25.5" cy="38" rx="2.6" ry="3.1" fill="' + line + '"/><ellipse cx="38.5" cy="38" rx="2.6" ry="3.1" fill="' + line + '"/>' +
+    '<circle cx="26.4" cy="36.9" r="0.95" fill="#ffffff"/><circle cx="39.4" cy="36.9" r="0.95" fill="#ffffff"/>' +
+    '<ellipse cx="20.8" cy="43.6" rx="3.3" ry="2.1" fill="#f7a9b7" opacity="0.75"/><ellipse cx="43.2" cy="43.6" rx="3.3" ry="2.1" fill="#f7a9b7" opacity="0.75"/>' +
+    '<ellipse cx="32" cy="41.6" rx="1.5" ry="1.1" fill="#ea8a9c"/>' +
+    '<path d="M29.4 43.4 Q30.7 45 32 43.4 Q33.3 45 34.6 43.4" fill="none" stroke="' + line + '" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    acc + '</svg>';
+}
+
+const KANJI = {Sun:"日", Mon:"月", Tue:"火", Wed:"水", Thu:"木", Fri:"金", Sat:"土"};
+const JP = {"Kobe":"神戸", "Kinosaki":"城崎", "Amanohashidate":"天橋立", "Ine":"伊根", "Osaka":"大阪", "Uji · Fushimi":"宇治・伏見", "Nara":"奈良", "Home":"帰国"};
+const strip = document.getElementById('strip');
+const main = document.getElementById('main');
+const foot = document.getElementById('foot');
+const pickerWrap = document.getElementById('pickerWrap');
+const meBtn = document.getElementById('meBtn');
+const mapURL = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+// ---- State ----
+let me = PIDS.includes(lsGet('kansai-me')) ? lsGet('kansai-me') : null;
+let pickerOpen = !me;
+let mode = 'local';            // 'local' | 'loading' | 'shared' | 'readonly' | 'offline'
+let local = {};
+try { local = JSON.parse(lsGet('kansai-ticks-v2') || '{}') || {}; } catch (e) { local = {}; }
+let shared = {};
+let db = null;
+let writeChain = Promise.resolve();
+
+function ticksFor(pid) {
+  const src = (mode === 'shared' || mode === 'readonly' || mode === 'offline') ? shared : local;
+  return src[pid] || {};
+}
+function whoTicked(key) { return PEOPLE.filter(p => ticksFor(p.id)[key]); }
+
+function statusText() {
+  if (mode === 'shared') return 'Ticks are shared with your group.';
+  if (mode === 'loading') return 'Connecting to your group’s ticks…';
+  if (mode === 'offline') return 'Can’t reach your group’s ticks right now. They may be out of date.';
+  if (mode === 'readonly') return 'You can see your group’s ticks, but this account can’t tick. Ask the owner to share the guide with you as a Contributor.';
+  return 'Ticks are saved on this phone only.';
+}
+
+function toggle(key) {
+  if (!me) { pickerOpen = true; renderPicker(); pickerWrap.scrollIntoView({block: 'nearest'}); return; }
+  if (mode === 'readonly') return;
+  if (mode === 'shared' || mode === 'offline') {
+    const mine = Object.assign({}, shared[me] || {});
+    if (mine[key]) delete mine[key]; else mine[key] = 1;
+    shared = Object.assign({}, shared, { [me]: mine });
+    const who = me;
+    writeChain = writeChain.then(() => db.doc('ticks/' + who).set({ t: shared[who] || {} })).catch(e => {
+      if (e && (e.code === 'invalid_argument' || e.code === 'not_granted')) { mode = 'readonly'; render(current); renderFoot(); renderPicker(); }
+    });
+  } else {
+    const mine = Object.assign({}, local[me] || {});
+    if (mine[key]) delete mine[key]; else mine[key] = 1;
+    local[me] = mine;
+    lsSet('kansai-ticks-v2', JSON.stringify(local));
+  }
+  render(current);
+}
+
+// ---- Rendering ----
+function renderMe() {
+  const p = me && person(me);
+  meBtn.innerHTML = p ? bunny(p) + '<span>' + esc(p.name) + '</span>'
+    : '<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M32 22v20M22 32h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Who?</span>';
+  meBtn.setAttribute('aria-label', p ? 'You are ' + p.name + '. Change traveller' : 'Choose who you are');
+}
+
+function renderPicker() {
+  if (!pickerOpen) { pickerWrap.innerHTML = ''; return; }
+  pickerWrap.innerHTML = '<section class="picker" aria-labelledby="pick-h"><h3 id="pick-h">Who’s using this phone?</h3>' +
+    '<p>Pick your bunny. Your ticks show your bunny to the rest of the group.</p><div class="people">' +
+    PEOPLE.map(p => '<button class="person" data-p="' + p.id + '" aria-pressed="' + (p.id === me) + '">' + bunny(p) +
+      '<b>' + esc(p.name) + '</b></button>').join('') +
+    '</div><p class="status">' + esc(statusText()) + '</p></section>';
+}
+
+function renderFoot() { foot.textContent = statusText() + ' Map buttons open Google Maps.'; }
+
+function buildStrip() {
+  strip.innerHTML = DAYS.map(d =>
+    `<button class="chip" role="tab" id="tab-${d.id}" data-v="${d.id}" style="--c: var(${d.c})" aria-selected="false">
+       <span class="dsub">${d.dow} <span lang="ja">${KANJI[d.dow]}</span></span><span class="dnum">${d.num}</span><span class="dsub city">${esc(d.city)}</span>
+     </button>`).join('') +
+    `<button class="chip prep" role="tab" id="tab-prep" data-v="prep" aria-selected="false"><span class="dsub">Before</span><span class="dnum">To-do</span><span class="dsub">you go</span></button>`;
+  strip.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) go(b.dataset.v); });
+}
+
+function mapBtn(label, q) { return `<a class="map" href="${mapURL(q)}" target="_blank" rel="noopener">${PIN}${esc(label)}</a>`; }
+function whoHTML(key) { const w = whoTicked(key); return w.length ? `<div class="who" title="${esc(w.map(p => p.name).join(', '))}">${w.map(bunny).join('')}</div>` : ''; }
+function tickBtn(key, label) {
+  const on = !!(me && ticksFor(me)[key]);
+  const p = me && person(me);
+  return `<button class="tick" data-k="${key}" style="${p ? '--mine: var(' + p.c + ')' : ''}" aria-pressed="${on}" ${mode === 'readonly' ? 'disabled' : ''} aria-label="Mark ${esc(label)} as done">${CHECK}</button>`;
+}
+
+function renderDay(d) {
+  const mineDone = me ? d.stops.filter((s, i) => ticksFor(me)[d.id + ':' + i]).length : 0;
+  const tagLabel = {booked:'Booked', book:'Book ahead', check:'Check', optional:'Optional'};
+  const rows = d.stops.map((s, i) => {
+    const key = d.id + ':' + i;
+    const acts = [];
+    if (s.q) acts.push(mapBtn(s.ql || 'Map', s.q));
+    (s.more || []).forEach(([l, q]) => acts.push(mapBtn(l, q)));
+    const done = me ? ticksFor(me)[key] : whoTicked(key).length > 0;
+    return `<li class="stop${s.tr ? ' transit' : ''}${done ? ' done' : ''}" style="--c: var(${d.c})">
+      <div class="time">${esc(s.t)}</div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="body">
+        <div class="row1">
+          <div class="name">${esc(s.n)}${s.tag ? `<span class="tag ${s.tag}">${tagLabel[s.tag]}</span>` : ''}</div>
+          ${whoHTML(key)}${tickBtn(key, s.n)}
+        </div>
+        ${s.d ? `<p class="desc">${esc(s.d)}</p>` : ''}
+        ${acts.length ? `<div class="actions">${acts.join('')}</div>` : ''}
+      </div></li>`;
+  }).join('');
+  const i = DAYS.indexOf(d);
+  const prev = DAYS[i - 1], next = DAYS[i + 1];
+  const pts = d.stops.filter(s => s.q).map(s => s.q);
+  const used = pts.slice(0, 10);
+  const routeHTML = used.length >= 2
+    ? `<a class="route" href="https://www.google.com/maps/dir/${used.map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${PIN}Day route in Google Maps (${used.length} stops)</a>` +
+      (pts.length > used.length ? `<p class="route-note">Shows the first ${used.length} of ${pts.length} stops. Use each stop's map button for the rest.</p>` : `<p class="route-note">Switch to walking or transit in Google Maps.</p>`)
+    : '';
+  main.innerHTML = `
+    <section aria-labelledby="h-${d.id}" style="--c: var(${d.c})">
+      <div class="dayhead">
+        <div class="hanko" aria-hidden="true" lang="ja">${KANJI[d.dow]}</div>
+        <div class="dh-text">
+          <div class="eyebrow">${d.dow} ${d.num} Dec · ${esc(d.city)}<span class="jp" lang="ja">${JP[d.city] || ''}</span></div>
+          <h2 id="h-${d.id}">${esc(d.title)}</h2>
+          <div class="stay"><span>Stay: <a href="${mapURL(d.stay[1])}" target="_blank" rel="noopener">${esc(d.stay[0])}</a></span>
+            ${me ? `<span class="progress">${mineDone}/${d.stops.length} done by ${esc(person(me).name)}</span>` : ''}</div>
+        </div>
+      </div>
+      ${routeHTML}
+      <ol class="stops">${rows}</ol>
+      ${d.notes ? `<div class="notes"><h3><span class="jp" lang="ja">メモ</span>Notes</h3><ul>${d.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+      <div class="daynav">
+        <button data-v="${prev ? prev.id : ''}" ${prev ? '' : 'hidden'}>← ${prev ? prev.dow + ' ' + prev.num : ''}</button>
+        <button data-v="${next ? next.id : 'prep'}">${next ? next.dow + ' ' + next.num : 'To-do list'} →</button>
+      </div>
+    </section>`;
+}
+
+function renderPrep() {
+  main.innerHTML = `<section aria-labelledby="h-prep">
+    <div class="dayhead"><div class="hanko" aria-hidden="true" lang="ja">予</div><div class="dh-text"><div class="eyebrow">Before you go</div><h2 id="h-prep">Bookings and checks</h2></div></div>
+    ${PREP.map((grp, gi) => `<h3 class="prepgroup">${esc(grp.g)}</h3><ul class="preplist">${grp.items.map(([b, s], ii) => {
+      const key = 'prep:' + gi + ':' + ii;
+      const done = whoTicked(key).length > 0;
+      return `<li class="${done ? 'done' : ''}">${tickBtn(key, b)}<div class="ptext"><b>${esc(b)}</b><span>${esc(s)}</span></div>${whoHTML(key)}</li>`; }).join('')}</ul>`).join('')}
+    <p class="route-note" style="text-align:left;margin-top:10px">A to-do item counts as done when anyone in the group ticks it.</p>
+    <div class="daynav"><button data-v="d13">← Back to Sun 13</button></div>
+  </section>`;
+}
+
+main.addEventListener('click', e => {
+  const t = e.target.closest('.tick');
+  if (t) { toggle(t.dataset.k); return; }
+  const nb = e.target.closest('.daynav button');
+  if (nb && nb.dataset.v) { go(nb.dataset.v); window.scrollTo(0, 0); }
+});
+pickerWrap.addEventListener('click', e => {
+  const b = e.target.closest('.person');
+  if (!b) return;
+  me = b.dataset.p; lsSet('kansai-me', me);
+  pickerOpen = false;
+  renderMe(); renderPicker(); render(current);
+});
+meBtn.addEventListener('click', () => { pickerOpen = !pickerOpen; renderPicker(); });
+
+let current = null;
+const VIEWS = DAYS.map(d => d.id).concat(['prep']);
+function render(v) {
+  current = v;
+  strip.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-selected', c.dataset.v === v ? 'true' : 'false'));
+  if (v === 'prep') renderPrep(); else renderDay(DAYS.find(d => d.id === v));
+}
+function go(v) {
+  if (location.hash !== '#' + v) location.hash = v; else render(v);
+  const sel = document.getElementById('tab-' + v);
+  if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({block: 'nearest', inline: 'center'}); } catch (e) {} }
+}
+function startView() {
+  const h = location.hash.slice(1);
+  if (VIEWS.includes(h)) return h;
+  const now = new Date();
+  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 13 && now.getDate() <= 25) return 'd' + now.getDate();
+  return 'd13';
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) render(h); });
+
+buildStrip(); renderMe(); renderPicker(); renderFoot(); render(startView());
+(function () { const s = document.getElementById('tab-' + current); if (s && s.scrollIntoView) { try { s.scrollIntoView({block: 'nearest', inline: 'center'}); } catch (e) {} } })();
+
+// ---- Shared ticks ----
+(async function connect() {
+  let api = null;
+  try { api = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { api = null; }
+  if (!api) { mode = 'local'; renderFoot(); renderPicker(); return; }
+  db = api;
+  mode = 'loading'; renderFoot(); renderPicker();
+  let timer = setTimeout(() => { if (mode === 'loading') { mode = 'offline'; renderFoot(); renderPicker(); render(current); } }, 10000);
+  db.collection('ticks').onSnapshot(snap => {
+    const next = {};
+    snap.docs.forEach(doc => { if (PIDS.includes(doc.id)) { const b = doc.data() || {}; next[doc.id] = Object.assign({}, b.t || {}); } });
+    shared = next;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); if (mode !== 'readonly') mode = 'shared'; }
+    else if (mode === 'loading') { /* cached copy; keep waiting for the store */ }
+    renderFoot(); renderPicker(); render(current);
+  }, err => {
+    clearTimeout(timer);
+    mode = (err && err.code === 'revoked') ? 'local' : 'offline';
+    renderFoot(); renderPicker(); render(current);
+  });
+})();
+
+// ---- Snowfall in the header ----
+(function () {
+  const c = document.getElementById('snow');
+  if (!c || !c.getContext) return;
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  let w = 0, h = 0, raf = 0, flakes = [], rgb = '120,150,205';
+  function readColor() { const v = getComputedStyle(document.documentElement).getPropertyValue('--snow').trim(); if (v) rgb = v; }
+  function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  readColor(); size();
+  const n = Math.round(Math.min(80, Math.max(30, w / 6)));
+  for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.9 + 0.7, s: Math.random() * 0.45 + 0.2, dx: Math.random() * 0.3 - 0.15, o: Math.random() * 0.45 + 0.35 });
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const reduce = mq && mq.matches;
+  function draw() { ctx.clearRect(0, 0, w, h); for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(' + rgb + ',' + f.o + ')'; ctx.fill(); } }
+  function step() { for (const f of flakes) { f.y += f.s; f.x += f.dx + Math.sin(f.y / 28) * 0.12; if (f.y > h + 3) { f.y = -3; f.x = Math.random() * w; } if (f.x > w + 3) f.x = -3; if (f.x < -3) f.x = w + 3; } draw(); raf = requestAnimationFrame(step); }
+  window.addEventListener('resize', () => { size(); draw(); });
+  if (window.matchMedia) { const dm = window.matchMedia('(prefers-color-scheme: dark)'); if (dm.addEventListener) dm.addEventListener('change', () => { readColor(); draw(); }); }
+  new MutationObserver(() => { readColor(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !reduce) step(); });
+  if (reduce) draw(); else step();
+})();
+</script>
+</body>
+</html>
