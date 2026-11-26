@@ -173,6 +173,15 @@ ol.stops { list-style: none; margin: 0; padding: 8px 14px; display: grid; backgr
 .tag.check { border: 1px solid var(--line); color: var(--muted); }
 .tag.optional { border: 1px dashed var(--muted); color: var(--muted); }
 
+.photos { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
+.photos h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.photos h3 .jp { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.12em; margin-left: 6px; }
+.photos p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.photos .crew { display: flex; gap: 10px; flex-wrap: wrap; }
+.photos .crew span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 600; }
+.photos .crew .av { width: 26px; height: 26px; }
+.photos .route { margin: 0; }
+.album-missing { padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
 .notes { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); }
 .notes h3 { margin: 0 0 6px; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
 .notes h3 .jp { font-family: var(--font-display); letter-spacing: 0.15em; margin-right: 6px; }
@@ -413,6 +422,15 @@ const PREP = [
   ]}
 ];
 
+// Shared Google Drive folder (or Google Photos album) link for each day. Paste a link between the quotes.
+// One folder for the whole trip (user's choice). A day can get its own folder by replacing its entry.
+const TRIP_FOLDER = "https://drive.google.com/drive/folders/1MhbMcbjHxUcjfLDnTEZMb3iI0lP-1rmE?usp=share_link";
+const ALBUMS = {
+  d13: TRIP_FOLDER, d14: TRIP_FOLDER, d15: TRIP_FOLDER, d16: TRIP_FOLDER, d17: TRIP_FOLDER, d18: TRIP_FOLDER, d19: TRIP_FOLDER,
+  d20: TRIP_FOLDER, d21: TRIP_FOLDER, d22: TRIP_FOLDER, d23: TRIP_FOLDER, d24: TRIP_FOLDER, d25: TRIP_FOLDER
+};
+const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
 const PEOPLE = [
   { id: "shan", name: "Mummy", c: "--p-shan", acc: "pearls" },
   { id: "momo", name: "Momo", c: "--p-momo", acc: "scarf" },
@@ -541,6 +559,18 @@ function tickBtn(key, label) {
   return `<button class="tick" data-k="${key}" style="${p ? '--mine: var(' + p.c + ')' : ''}" aria-pressed="${on}" ${mode === 'readonly' ? 'disabled' : ''} aria-label="Mark ${esc(label)} as done">${CHECK}</button>`;
 }
 
+function photosHTML(d) {
+  const url = ALBUMS[d.id] || '';
+  const ok = /^https:\/\/(drive\.google\.com|photos\.app\.goo\.gl|photos\.google\.com)\//.test(url);
+  return `<section class="photos" aria-labelledby="ph-${d.id}">
+    <h3 id="ph-${d.id}">Photos of the day<span class="jp" lang="ja">今日の写真</span></h3>
+    <p>Add 1 to 10 photos of what you enjoyed most today. Start each file name with the date, e.g. <b>${d.num}Dec</b>.</p>
+    <div class="crew">${PEOPLE.map(p => `<span>${bunny(p)}${esc(p.name)}</span>`).join('')}</div>
+    ${ok ? `<a class="route" href="${esc(url)}" target="_blank" rel="noopener">${CAMERA}Open ${d.dow} ${d.num} Dec photos</a>`
+         : `<div class="album-missing">The photo folder for this day hasn't been linked yet.</div>`}
+  </section>`;
+}
+
 function renderDay(d) {
   const mineDone = me ? d.stops.filter((s, i) => ticksFor(me)[d.id + ':' + i]).length : 0;
   const tagLabel = {booked:'Booked', book:'Book ahead', check:'Check', optional:'Optional'};
@@ -583,6 +613,7 @@ function renderDay(d) {
       </div>
       ${routeHTML}
       <ol class="stops">${rows}</ol>
+      ${photosHTML(d)}
       ${d.notes ? `<div class="notes"><h3><span class="jp" lang="ja">メモ</span>Notes</h3><ul>${d.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
       <div class="daynav">
         <button data-v="${prev ? prev.id : ''}" ${prev ? '' : 'hidden'}>← ${prev ? prev.dow + ' ' + prev.num : ''}</button>
