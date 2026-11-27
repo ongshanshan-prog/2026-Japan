@@ -225,7 +225,7 @@ footer { color: var(--muted); font-size: 0.78rem; padding-block: 0 32px; }
     <div class="hero-text">
       <p class="jp-title" lang="ja">関西 冬の旅</p>
       <h1>Kansai Winter Trip</h1>
-      <p class="hero-sub">13–25 Dec 2026 · Kobe · Kinosaki · Amanohashidate · Osaka · Uji · Nara</p>
+      <p class="hero-sub">12–25 Dec 2026 · Kobe · Kinosaki · Amanohashidate · Osaka · Uji · Nara</p>
     </div>
     <button class="me-btn" id="meBtn" aria-label="Choose who you are"></button>
   </div>
@@ -242,20 +242,37 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Stop fields: t time, n name, d details, q map search, tag (booked|book|check|optional), more [[label, query]], tr (transit row)
 const DAYS = [
-{ id:"d13", num:13, dow:"Sun", city:"Kobe", c:"--kobe", title:"Arrival, flea market, Chinatown, waterfront",
+{ id:"d12", num:12, dow:"Sat", city:"Kobe", c:"--kobe", title:"Arrival, Meriken Park sunset, two Christmas markets",
+  stay:["the b kobe","the b kobe 神戸市中央区下山手通2-11-5"],
+  stops:[
+   {t:"10:05am", n:"Land at Kansai Airport", d:"Overnight flight, departs 3:05am. Allow about an hour for immigration and bags.", tr:1},
+   {t:"~11:15am", n:"Airport Limousine bus to Sannomiya", d:"Buy tickets at the counter or machine outside arrivals. About 65 min, ¥2,200 per person.", tr:1},
+   {t:"12:30pm", n:"Drop luggage at the b kobe", d:"Shimoyamate-dori 2-11-5, about 8 min walk north of the Sannomiya bus stop. Check-in is from 3pm.", q:"the b kobe 神戸市中央区下山手通2-11-5"},
+   {t:"1:00pm", n:"Lunch around Sannomiya", d:"Something easy after the night flight: ramen, a bakery, or the food floors of Sannomiya's department stores."},
+   {t:"2:00pm", n:"Ikuta Shrine", d:"Kobe's oldest shrine, a minute's walk from the hotel.", q:"Ikuta Shrine Kobe"},
+   {t:"3:00pm", n:"Check in and nap", d:"You'll have been up most of the night. Set an alarm for 4pm."},
+   {t:"4:15pm", n:"Down to the waterfront", d:"Walk about 20 min down Flower Road, or Kaigan Line from Sannomiya-Hanadokeimae to Minato Motomachi.", tr:1},
+   {t:"4:35pm", n:"Meriken Park at sunset", d:"Sunset is about 4:50pm. BE KOBE sign, red Port Tower, and the earthquake memorial at the edge of the park.", q:"Meriken Park Kobe"},
+   {t:"5:15pm", n:"TOTTEI ABC Christmas Market", d:"TOTTEI PARK, about 10 min walk east. 6 m tree, carousel, lights, Christmas goods. Saturdays 11am–8pm.", q:"TOTTEI PARK Kobe"},
+   {t:"6:45pm", n:"umie Christmas Market, Harborland", d:"Takahama Quay, about 25 min walk west or a short taxi. Over 60 stalls: mulled wine, sausages, stollen. Have dinner here. Saturdays 2–9pm.", q:"Takahama Quay Kobe Harborland", ql:"Takahama Quay", more:[["umie MOSAIC","umie MOSAIC Kobe"]], tag:"check"},
+   {t:"8:30pm", n:"Back to the hotel", d:"JR Kobe Station → Sannomiya, 2 stops, then about 8 min walk.", tr:1}
+  ],
+  notes:["umie's market runs in weekend blocks; 11–13 Dec is one of them. Confirm on umie's site before going."] },
+
+{ id:"d13", num:13, dow:"Sun", city:"Kobe", c:"--kobe", title:"Hotel move, flea market, Chinatown, Motomachi",
   stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
   stops:[
-   {t:"10:15am", n:"Land at Kansai Airport (Scoot TR880)", d:"Airport Limousine bus to Kobe Sannomiya, about 1 hour, ¥2,200 per person.", tr:1},
-   {t:"12:15pm", n:"Drop luggage at the hotel", d:"About 8 min walk from the Sannomiya bus stop.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
-   {t:"12:45pm", n:"Quick lunch", d:"Onigiri or a sandwich from a convenience store or bakery near the hotel."},
+   {t:"Morning", n:"Slow start and breakfast", d:"Sleep in after the overnight flight. Breakfast near the hotel."},
+   {t:"11:00am", n:"Check out, move to Sotetsu Fresa Inn", d:"Check-out by 11am. About 10 min walk across Sannomiya. Leave bags at the front desk.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
+   {t:"12:15pm", n:"Lunch", d:"Somewhere near Sannomiya or Motomachi."},
    {t:"1:15pm", n:"Kobe Nominoichi flea market", d:"Motomachi 4-chome. Hanshin Line from Sannomiya to Nishi-Motomachi, about 5 min.", q:"Motomachi 4-chome shopping street Kobe", tag:"check"},
    {t:"3:15pm", n:"Lima Coffee", d:"Sakaemachi-dori 3-2-6, a few minutes east.", q:"LIMA COFFEE 神戸市中央区栄町通3-2-6"},
    {t:"4:00pm", n:"Nankinmachi (Chinatown)", d:"Snacks, such as pork buns at Roshoki. Then walk through the Former Foreign Settlement.", q:"Nankinmachi Kobe", ql:"Nankinmachi", more:[["Roshoki","Roshoki Kobe Nankinmachi"],["Former Settlement","Kobe Former Foreign Settlement"]]},
-   {t:"4:45pm", n:"Meriken Park at sunset", d:"BE KOBE monument and Port Tower.", q:"Meriken Park Kobe"},
-   {t:"5:15pm", n:"TOTTEI ABC Christmas Market", d:"About 10 min walk east of Meriken Park.", q:"TOTTEI PARK Kobe", tag:"check"},
-   {t:"7:00pm", n:"Dinner at Uobei Sannomiya Kumoi-dori", d:"Conveyor-belt sushi. About 15 min walk back to Sannomiya.", q:"Uobei Sannomiya Kumoi-dori"}
+   {t:"5:00pm", n:"Motomachi shopping street", d:"Covered arcade running east–west, good for browsing as it gets dark.", q:"Motomachi shopping street Kobe"},
+   {t:"6:00pm", n:"Check in at Sotetsu Fresa Inn", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
+   {t:"7:00pm", n:"Dinner at Uobei Sannomiya Kumoi-dori", d:"Conveyor-belt sushi.", q:"Uobei Sannomiya Kumoi-dori"}
   ],
-  notes:["Check the flea market hours and the Christmas market's Sunday hours."] },
+  notes:["Check the flea market hours."] },
 
 { id:"d14", num:14, dow:"Mon", city:"Kobe", c:"--kobe", title:"Tor Road, Former Settlement, Otsunaka-dori",
   stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
@@ -420,7 +437,8 @@ const PREP = [
   ]},
   {g:"Check a few days before", items:[
     ["Kobe Nominoichi flea market hours","13 Dec."],
-    ["TOTTEI Christmas Market Sunday hours","13 Dec. Your sheet lists weekday hours."],
+    ["umie Christmas Market dates","12 Dec. Listed for 11–13 Dec, Saturday 2–9pm."],
+    ["Early bag drop at the b kobe","12 Dec, around 12:30pm. Check-in is from 3pm."],
     ["Kobe vintage shops open on Mondays","Junk Shop, Danton, Grapefruit Moon, Tanagocolotus, Not Too Shabby, TROA."],
     ["Hamakaze from Sannomiya","Ask at the JR counter on 14 Dec."],
     ["Kinosaki to Amanohashidate train times","17 Dec. The 12:37pm option arrives 2:18pm."],
@@ -436,10 +454,11 @@ const PREP = [
 // One folder for the whole trip (user's choice). A day can get its own folder by replacing its entry.
 const TRIP_FOLDER = "https://drive.google.com/drive/folders/1MhbMcbjHxUcjfLDnTEZMb3iI0lP-1rmE?usp=share_link";
 const ALBUMS = {
-  d13: TRIP_FOLDER, d14: TRIP_FOLDER, d15: TRIP_FOLDER, d16: TRIP_FOLDER, d17: TRIP_FOLDER, d18: TRIP_FOLDER, d19: TRIP_FOLDER,
+  d12: TRIP_FOLDER, d13: TRIP_FOLDER, d14: TRIP_FOLDER, d15: TRIP_FOLDER, d16: TRIP_FOLDER, d17: TRIP_FOLDER, d18: TRIP_FOLDER, d19: TRIP_FOLDER,
   d20: TRIP_FOLDER, d21: TRIP_FOLDER, d22: TRIP_FOLDER, d23: TRIP_FOLDER, d24: TRIP_FOLDER, d25: TRIP_FOLDER
 };
 const FUN = {
+ "d12": "\"Meriken\" is how people in Kobe heard the English word \"American\" in the 1800s, so Meriken Hatoba simply meant \"American pier\", named after the American consulate that once stood nearby. The red Kobe Port Tower, built in 1963, is 108 metres tall, and its curved, pinched-in shape is based on a tsuzumi, a traditional Japanese hand drum. At the edge of the park, a stretch of the old quay has been left cracked and tilted on purpose, as a memorial to the Great Hanshin Earthquake of January 1995, which badly damaged the port. The white BE KOBE sign went up in 2017 to mark 150 years since the port opened, and at dusk it's one of the most popular photo spots in the city.",
  "d13": "Kobe was one of the first ports Japan opened to foreign trade, in 1868, after more than 200 years of being mostly closed to the outside world. Merchants from Britain, Germany, America and China moved in, and the city set aside a grid of streets for them: the Former Foreign Settlement you'll walk through today. The Chinese traders lived just next door, which grew into Nankinmachi, one of Japan's three big Chinatowns. Foreign residents also brought new hobbies with them: a British merchant built Japan's very first golf course on Mount Rokko, the hills behind Kobe, in 1903.",
  "d14": "Kobe is said to be the birthplace of jazz in Japan: the country's first professional jazz band played here in 1923, helped by the port and its foreign sailors bringing in records. After the war, jazz kissa became popular all over Japan. These are cafés where people come mainly to listen to records on very good speakers, often quietly, because records and stereos were too expensive to own at home. Jam Jam is one of these, so keep your voice low and let the music play. Kobe still holds a big street jazz festival in Kitano every October.",
  "d15": "Kobe is one of Japan's bread capitals. When foreigners settled here after 1868, they needed bread, so German, French and British bakers opened shops, and locals soon fell in love with Western-style bread too. Today Kobe regularly ranks at or near the top of Japan's national surveys for how much each household spends on bread. That's why the city is full of famous bakeries like Flower Bakery and Comme Chinois. Japan's favourite loaf is shokupan: a soft, fluffy, slightly sweet milk bread, eaten thickly sliced and toasted.",
@@ -656,7 +675,7 @@ function renderPrep() {
       const done = whoTicked(key).length > 0;
       return `<li class="${done ? 'done' : ''}">${tickBtn(key, b)}<div class="ptext"><b>${esc(b)}</b><span>${esc(s)}</span></div>${whoHTML(key)}</li>`; }).join('')}</ul>`).join('')}
     <p class="route-note" style="text-align:left;margin-top:10px">A to-do item counts as done when anyone in the group ticks it.</p>
-    <div class="daynav"><button data-v="d13">← Back to Sun 13</button></div>
+    <div class="daynav"><button data-v="d12">← Back to Sat 12</button></div>
   </section>`;
 }
 
@@ -703,8 +722,8 @@ function startView() {
   const h = location.hash.slice(1);
   if (VIEWS.includes(h)) return h;
   const now = new Date();
-  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 13 && now.getDate() <= 25) return 'd' + now.getDate();
-  return 'd13';
+  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 12 && now.getDate() <= 25) return 'd' + now.getDate();
+  return 'd12';
 }
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) render(h); });
 
