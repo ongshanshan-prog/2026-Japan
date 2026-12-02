@@ -243,27 +243,27 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 // Stop fields: t time, n name, d details, q map search, tag (booked|book|check|optional), more [[label, query]], tr (transit row)
 const DAYS = [
 { id:"d12", num:12, dow:"Sat", city:"Kobe", c:"--kobe", title:"Arrival, Meriken Park sunset, two Christmas markets",
-  stay:["the b kobe","the b kobe 神戸市中央区下山手通2-11-5"],
+  stay:["Kobe Port Tower Hotel","神戸ポートタワーホテル 神戸市中央区波止場町6-1"],
   stops:[
-   {t:"10:05am", n:"Land at Kansai Airport", d:"Overnight flight, departs 3:05am. Allow about an hour for immigration and bags.", tr:1},
+   {t:"10:05am", n:"Land at Kansai Airport", d:"Overnight flight, departs 3:05am. Allow about an hour for immigration and bags. Option: have brunch at the airport before heading to Kobe (e.g. Kineya udon or Ganko Sushi on 3F, Takomasa takoyaki, 551 Horai pork buns on 2F), then take a later bus.", tr:1},
    {t:"~11:15am", n:"Airport Limousine bus to Sannomiya", d:"Buy tickets at the counter or machine outside arrivals. About 65 min, ¥2,200 per person.", tr:1},
-   {t:"12:30pm", n:"Drop luggage at the b kobe", d:"Shimoyamate-dori 2-11-5, about 8 min walk north of the Sannomiya bus stop. Check-in is from 3pm.", q:"the b kobe 神戸市中央区下山手通2-11-5"},
-   {t:"1:00pm", n:"Lunch around Sannomiya", d:"Something easy after the night flight: ramen, a bakery, or the food floors of Sannomiya's department stores."},
-   {t:"2:00pm", n:"Ikuta Shrine", d:"Kobe's oldest shrine, a minute's walk from the hotel.", q:"Ikuta Shrine Kobe"},
-   {t:"3:00pm", n:"Check in and nap", d:"You'll have been up most of the night. Set an alarm for 4pm."},
-   {t:"4:15pm", n:"Down to the waterfront", d:"Walk about 20 min down Flower Road, or Kaigan Line from Sannomiya-Hanadokeimae to Minato Motomachi.", tr:1},
-   {t:"4:35pm", n:"Meriken Park at sunset", d:"Sunset is about 4:50pm. BE KOBE sign, red Port Tower, and the earthquake memorial at the edge of the park.", q:"Meriken Park Kobe"},
+   {t:"12:30pm", n:"Taxi to Kobe Port Tower Hotel", d:"About 10 min from the Sannomiya bus stop. With 4 people and 4 suitcases, take 2 taxis or ask for a large one. About ¥800–1,200 per taxi.", tr:1},
+   {t:"12:45pm", n:"Drop luggage at Kobe Port Tower Hotel", d:"Hatoba-cho 6-1, next to the Port Tower at Meriken Park. Check-in is from 3pm.", q:"神戸ポートタワーホテル 神戸市中央区波止場町6-1"},
+   {t:"1:15pm", n:"Lunch around Motomachi", d:"Something easy after the night flight: ramen, a bakery, or the Daimaru Kobe food floor. About 10 min walk north."},
+   {t:"3:00pm", n:"Check in and nap", d:"You'll have been up most of the night. Set an alarm for 4:15pm."},
+   {t:"4:35pm", n:"Meriken Park at sunset", d:"Right outside the hotel. Sunset is about 4:50pm. BE KOBE sign, red Port Tower, and the earthquake memorial at the edge of the park.", q:"Meriken Park Kobe"},
    {t:"5:15pm", n:"TOTTEI ABC Christmas Market", d:"TOTTEI PARK, about 10 min walk east. 6 m tree, carousel, lights, Christmas goods. Saturdays 11am–8pm.", q:"TOTTEI PARK Kobe"},
    {t:"6:45pm", n:"umie Christmas Market, Harborland", d:"Takahama Quay, about 25 min walk west or a short taxi. Over 60 stalls: mulled wine, sausages, stollen. Have dinner here. Saturdays 2–9pm.", q:"Takahama Quay Kobe Harborland", ql:"Takahama Quay", more:[["umie MOSAIC","umie MOSAIC Kobe"]], tag:"check"},
-   {t:"8:30pm", n:"Back to the hotel", d:"JR Kobe Station → Sannomiya, 2 stops, then about 8 min walk.", tr:1}
+   {t:"8:30pm", n:"Back to the hotel", d:"About 15 min walk east along the waterfront from Harborland.", tr:1}
   ],
-  notes:["umie's market runs in weekend blocks; 11–13 Dec is one of them. Confirm on umie's site before going."] },
+  notes:["umie's market runs in weekend blocks; 11–13 Dec is one of them. Confirm on umie's site before going.", "Book the hotel shuttle to JR Sannomiya for 13 Dec (ask at the front desk when you check in)."] },
 
 { id:"d13", num:13, dow:"Sun", city:"Kobe", c:"--kobe", title:"Hotel move, flea market, Chinatown, Motomachi",
   stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
   stops:[
    {t:"Morning", n:"Slow start and breakfast", d:"Sleep in after the overnight flight. Breakfast near the hotel."},
-   {t:"11:00am", n:"Check out, move to Sotetsu Fresa Inn", d:"Check-out by 11am. About 10 min walk across Sannomiya. Leave bags at the front desk.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
+   {t:"11:00am", n:"Check out, move to Sotetsu Fresa Inn", d:"Check-out by 11am. Hotel shuttle to JR Sannomiya (book on 12 Dec), then walk to the Sotetsu Fresa Inn. Leave bags at the front desk.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
+   {t:"11:30am", n:"Ikuta Shrine", d:"Kobe's oldest shrine, a few minutes' walk from the hotel. Moved here from 12 Dec.", q:"Ikuta Shrine Kobe"},
    {t:"12:15pm", n:"Lunch", d:"Somewhere near Sannomiya or Motomachi."},
    {t:"1:15pm", n:"Kobe Nominoichi flea market", d:"Motomachi 4-chome. Hanshin Line from Sannomiya to Nishi-Motomachi, about 5 min.", q:"Motomachi 4-chome shopping street Kobe", tag:"check"},
    {t:"3:15pm", n:"Lima Coffee", d:"Sakaemachi-dori 3-2-6, a few minutes east.", q:"LIMA COFFEE 神戸市中央区栄町通3-2-6"},
@@ -342,10 +342,13 @@ const DAYS = [
    {t:"2:58pm", n:"Arrive at Osaka Hankyu Dept Store", d:"Short train or walk to the hotel.", tr:1},
    {t:"4:00pm", n:"Check in to Hotel Vischio", q:"Hotel Vischio Osaka by Granvia"},
    {t:"4:30pm", n:"Bijumam and Kiddy Land", d:"Bijumam is on level 2 of Lucua 1100, next to the hotel. Kiddy Land is in Hankyu Sanbangai.", q:"LUCUA 1100 Osaka", ql:"Lucua 1100", more:[["Kiddy Land","Kiddy Land Umeda"]]},
-   {t:"5:30pm", n:"disk union Osaka and Jazz Records Seeed", d:"Doyamacho, about 10 min walk. Seeed: Suzuki Bldg #202, Doyamacho 14-29, closes 8pm.", q:"大阪市北区堂山町14-29", ql:"Seeed", more:[["disk union","disk union 大阪店"]]},
-   {t:"7:00pm", n:"Dinner around Umeda"},
+   {t:"5:15pm", n:"Grand Front Osaka", d:"Shops and restaurants on the north side of Osaka Station, a few minutes' walk from Lucua.", q:"Grand Front Osaka"},
+   {t:"6:00pm", n:"Hankyu Umeda Main Store", d:"Department store across from Osaka Station, with a basement food hall.", q:"Hankyu Umeda Main Store", ql:"Hankyu"},
+   {t:"6:45pm", n:"disk union Osaka and Jazz Records Seeed", d:"Doyamacho, about 10 min walk east of Hankyu. Seeed: Suzuki Bldg #202, Doyamacho 14-29, closes 8pm.", q:"大阪市北区堂山町14-29", ql:"Seeed", more:[["disk union","disk union 大阪店"]]},
+   {t:"7:45pm", n:"Dinner around Umeda"},
    {t:"Evening", n:"Kafka listening bar", d:"At Patina Osaka, about 10 min on the Tanimachi Line. Skip if tired.", q:"Patina Osaka", tag:"optional"}
-  ] },
+  ],
+  notes:["A packed evening. Lucua, Grand Front and Hankyu can move to 24 Dec if you run out of time."] },
 
 { id:"d20", num:20, dow:"Sun", city:"Uji · Fushimi", c:"--uji", title:"Uji matcha and Fushimi sake",
   stay:["Hotel Vischio Osaka by Granvia","Hotel Vischio Osaka by Granvia"],
@@ -419,7 +422,8 @@ const DAYS = [
    {t:"1:30pm", n:"Nakazakicho", d:"Nakazaki-dori street, Yama Store and green pepe (open Thursdays).", q:"Nakazakicho Osaka", ql:"Nakazakicho", more:[["Yama Store","Yama Store Nakazakicho"],["green pepe","green pepe 大阪市北区中崎3-1-12"]]},
    {t:"4:30pm", n:"Back to Namba to rest", tr:1},
    {t:"7:15pm", n:"Matsusaka Gyu Yakiniku", d:"Dotonbori Sennichimae outlet. Then the Christmas Eve lights along Dotonbori.", q:"Matsusaka Gyu Yakiniku Dotonbori Sennichimae", ql:"Yakiniku", tag:"booked", more:[["Dotonbori","Dotonbori Osaka"]]}
-  ] },
+  ],
+  notes:["If you didn't get to Lucua, Hankyu Umeda or Grand Front Osaka on 19 Dec, you can go today while you're in Umeda for Banana Record and lunch."] },
 
 { id:"d25", num:25, dow:"Fri", city:"Home", c:"--home", title:"Fly home",
   stay:["Check out of &Here","&Here Osaka Namba"],
@@ -431,6 +435,7 @@ const DAYS = [
 
 const PREP = [
   {g:"Book", items:[
+    ["Kobe Port Tower Hotel shuttle to JR Sannomiya","13 Dec, morning. Book at the front desk on 12 Dec."],
     ["Parfaiteria PaL","22 Dec, by phone only."],
     ["Craft Beer Works Kamikaze","23 Dec, around 5pm."],
     ["Yamamotoya private outdoor bath","16 Dec, limited slots."]
@@ -438,7 +443,7 @@ const PREP = [
   {g:"Check a few days before", items:[
     ["Kobe Nominoichi flea market hours","13 Dec."],
     ["umie Christmas Market dates","12 Dec. Listed for 11–13 Dec, Saturday 2–9pm."],
-    ["Early bag drop at the b kobe","12 Dec, around 12:30pm. Check-in is from 3pm."],
+    ["Early bag drop at Kobe Port Tower Hotel","12 Dec, around 12:45pm. Check-in is from 3pm."],
     ["Kobe vintage shops open on Mondays","Junk Shop, Danton, Grapefruit Moon, Tanagocolotus, Not Too Shabby, TROA."],
     ["Hamakaze from Sannomiya","Ask at the JR counter on 14 Dec."],
     ["Kinosaki to Amanohashidate train times","17 Dec. The 12:37pm option arrives 2:18pm."],
