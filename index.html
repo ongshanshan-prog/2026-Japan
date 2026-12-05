@@ -145,6 +145,40 @@ main { padding-block: 20px 48px; }
 .route { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 6px; padding: 11px 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
 .route svg { width: 16px; height: 16px; }
 .route-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin: 0 0 10px; }
+.tr-box { padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; margin-bottom: 16px; }
+.tr-box h3, .tr-group { margin: 0; font-size: 1rem; }
+.tr-box textarea { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 70px; resize: vertical; }
+.tr-box p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.tr-go { border: 0; cursor: pointer; font: inherit; }
+.tr-group { margin: 18px 0 8px; }
+.phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.phrase { width: 100%; text-align: left; display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.phrase .en { font-size: 0.85rem; color: var(--muted); }
+.phrase .ja { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+.phrase .ro { font-size: 0.8rem; color: var(--accent); }
+.showjp { position: fixed; inset: 0; z-index: 50; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; cursor: pointer; }
+.showjp .ja { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 11vw, 4rem); line-height: 1.3; }
+.showjp .ro { color: var(--accent); font-size: 1.1rem; }
+.showjp .en { color: var(--muted); }
+.showjp .close { margin-top: 24px; font-size: 0.85rem; color: var(--muted); }
+.fx-rate { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.fx-rate b { color: var(--ink); }
+.fx-row { display: flex; gap: 8px; align-items: center; }
+.fx-row input { flex: 1; min-width: 0; font: inherit; font-size: 1.3rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.fx-cur { font-weight: 700; min-width: 2.2em; }
+.fx-swap { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: 1.2rem; cursor: pointer; }
+.fx-out { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; margin: 0; color: var(--ink); }
+.fx-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.fx-table td { padding: 9px 14px; border-top: 1px solid var(--line); }
+.fx-table tr:first-child td { border-top: 0; }
+.fx-table td:last-child { text-align: right; font-weight: 600; }
+.fx-own { display: grid; gap: 8px; }
+.fx-own .fx-row input { font-size: 16px; }
+.fx-link { font: inherit; font-size: 0.85rem; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; justify-self: start; }
+.wx { display: flex; gap: 8px; margin: 0 0 12px; }
+.wx a { display: flex; align-items: center; justify-content: center; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+.wx .wx-main { flex: 1; gap: 4px; }
+.wx .wx-main span { font-weight: 400; opacity: 0.75; }
 
 /* Stops as stations on a rail line */
 ol.stops { list-style: none; margin: 0; padding: 8px 14px; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
@@ -522,6 +556,186 @@ const main = document.getElementById('main');
 const foot = document.getElementById('foot');
 const pickerWrap = document.getElementById('pickerWrap');
 const meBtn = document.getElementById('meBtn');
+// Weather link per day: [place shown, tenki.jp 10-day page, Google search words].
+const WX_PLACES = {
+  kobe:["Kobe","31/6310/28110","Kobe Chuo-ku"], kinosaki:["Kinosaki","31/6320/28209","Kinosaki Onsen Toyooka"],
+  miyazu:["Amanohashidate","29/6120/26205","Miyazu Kyoto"], ine:["Ine","29/6120/26463","Ine Kyoto"],
+  osaka:["Osaka","30/6200/27127","Osaka Kita-ku"], uji:["Uji","29/6110/26204","Uji Kyoto"],
+  nara:["Nara","32/6410/29201","Nara"], kix:["Kansai Airport","30/6200/27213","Izumisano Osaka"]
+};
+const WX = { d12:"kobe", d13:"kobe", d14:"kobe", d15:"kobe", d16:"kinosaki", d17:"miyazu", d18:"ine", d19:"osaka",
+  d20:"uji", d21:"osaka", d22:"nara", d23:"osaka", d24:"osaka", d25:"kix" };
+function weatherHTML(d) {
+  const w = WX_PLACES[WX[d.id]]; if (!w) return '';
+  return `<div class="wx"><a class="wx-main" href="https://tenki.jp/forecast/6/${w[1]}/10days.html" target="_blank" rel="noopener">☀️ Weather in ${esc(w[0])} <span>(tenki.jp)</span></a>` +
+    `<a class="wx-alt" href="https://www.google.com/search?q=${encodeURIComponent('weather ' + w[2])}" target="_blank" rel="noopener">Google</a></div>`;
+}
+// Translate tab: [English, Japanese, how to say it].
+const PHRASES = [
+  {g:"Basics", items:[
+    ["Thank you","ありがとうございます","arigatou gozaimasu"],
+    ["Excuse me (to get attention)","すみません","sumimasen"],
+    ["Sorry","ごめんなさい","gomen nasai"],
+    ["Where is the toilet?","トイレはどこですか？","toire wa doko desu ka?"],
+    ["I don't speak Japanese","日本語が話せません","nihongo ga hanasemasen"],
+    ["Could you write it down?","書いてもらえますか？","kaite moraemasu ka?"]
+  ]},
+  {g:"Food", items:[
+    ["1 / 2 / 3 / 4 people","一人 / 二人 / 三人 / 四人","hitori / futari / sannin / yonin"],
+    ["Takeaway, please","持ち帰りでお願いします","mochikaeri de onegaishimasu"],
+    ["We'll eat here","店内で食べます","tennai de tabemasu"],
+    ["Do you have an English menu?","英語のメニューはありますか？","eigo no menyuu wa arimasu ka?"],
+    ["This one, please","これをお願いします","kore o onegaishimasu"],
+    ["Is this spicy?","これは辛いですか？","kore wa karai desu ka?"],
+    ["The bill, please","お会計をお願いします","okaikei o onegaishimasu"],
+    ["Can I pay by card?","カードで払えますか？","kaado de haraemasu ka?"]
+  ]},
+  {g:"Shopping", items:[
+    ["Just looking, thank you","見ているだけです","mite iru dake desu"],
+    ["Can I try this on?","試着してもいいですか？","shichaku shite mo ii desu ka?"],
+    ["Do you have a bigger size?","もっと大きいサイズはありますか？","motto ookii saizu wa arimasu ka?"],
+    ["Do you have a smaller size?","もっと小さいサイズはありますか？","motto chiisai saizu wa arimasu ka?"],
+    ["Can I shop tax-free?","免税できますか？","menzei dekimasu ka?"],
+    ["I don't need a bag","袋は大丈夫です","fukuro wa daijoubu desu"]
+  ]},
+  {g:"Getting around", items:[
+    ["Please take me here (show the address)","ここまでお願いします","koko made onegaishimasu"],
+    ["Where is the station?","駅はどこですか？","eki wa doko desu ka?"],
+    ["Which platform is this train?","この電車は何番線ですか？","kono densha wa nanbansen desu ka?"],
+    ["Can you keep my luggage?","荷物を預かってもらえますか？","nimotsu o azukatte moraemasu ka?"]
+  ]},
+  {g:"Onsen and ryokan", items:[
+    ["What time is dinner?","夕食は何時ですか？","yuushoku wa nanji desu ka?"],
+    ["What time is breakfast?","朝食は何時ですか？","choushoku wa nanji desu ka?"],
+    ["I'd like to book the private bath","貸切風呂を予約したいです","kashikiri buro o yoyaku shitai desu"]
+  ]},
+  {g:"Help", items:[
+    ["I don't feel well","気分が悪いです","kibun ga warui desu"],
+    ["I lost my bag","かばんをなくしました","kaban o nakushimashita"],
+    ["Where is the nearest hospital?","一番近い病院はどこですか？","ichiban chikai byouin wa doko desu ka?"],
+    ["Please call an ambulance","救急車を呼んでください","kyuukyuusha o yonde kudasai"]
+  ]}
+];
+function renderTalk() {
+  main.innerHTML = `<section aria-labelledby="h-talk">
+    <div class="dayhead"><div class="hanko" aria-hidden="true" lang="ja">話</div><div class="dh-text"><div class="eyebrow">English → Japanese</div><h2 id="h-talk">Translate</h2></div></div>
+    <form class="tr-box" id="trForm">
+      <h3>Translate anything</h3>
+      <textarea id="trText" placeholder="Type in English…" aria-label="English text to translate"></textarea>
+      <button class="route tr-go" type="submit">Translate in Google Translate</button>
+      <p>Opens Google Translate in a new tab. Tap the speaker there to play it aloud. Needs internet.</p>
+    </form>
+    <p class="route-note" style="text-align:left">Tap a phrase to show it full screen.</p>
+    ${PHRASES.map((grp, gi) => `<h3 class="tr-group">${esc(grp.g)}</h3><ul class="phrases">${grp.items.map(([en, ja, ro], ii) =>
+      `<li><button class="phrase" data-ph="${gi}:${ii}"><span class="en">${esc(en)}</span><span class="ja" lang="ja">${esc(ja)}</span><span class="ro">${esc(ro)}</span></button></li>`).join('')}</ul>`).join('')}
+    <div class="daynav"><button data-v="prep">← To-do list</button><button data-v="money">Money →</button></div>
+  </section>`;
+  document.getElementById('trForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = document.getElementById('trText').value.trim();
+    if (!t) return;
+    window.open('https://translate.google.com/?sl=en&tl=ja&op=translate&text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+}
+function showPhrase(en, ja, ro) {
+  const o = document.createElement('div');
+  o.className = 'showjp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', en);
+  o.innerHTML = `<div class="ja" lang="ja">${esc(ja)}</div><div class="ro">${esc(ro)}</div><div class="en">${esc(en)}</div><div class="close">Tap anywhere to close</div>`;
+  o.addEventListener('click', () => o.remove());
+  document.body.appendChild(o);
+}
+// Money tab: yen ↔ Singapore dollars. Live rate when online, saved on the phone for offline use.
+const FX_BUILTIN = { r: 0.00806, date: "2026-12-05" };   // S$ per ¥1, used only if no live rate has ever loaded
+let fxDir = 'jpy';   // 'jpy' = typing yen, 'sgd' = typing S$
+function fxSaved() { try { return JSON.parse(lsGet('kansai-fx')) || null; } catch (e) { return null; } }
+function fxMine() { const v = parseFloat(lsGet('kansai-fx-mine')); return v > 0 ? v / 100 : null; }
+function fxNow() {
+  const mine = fxMine();
+  if (mine) return { r: mine, label: 'your own rate' };
+  const sv = fxSaved();
+  if (sv && sv.r > 0) return { r: sv.r, label: 'rate from ' + fxDate(sv.date) };
+  return { r: FX_BUILTIN.r, label: 'rate from ' + fxDate(FX_BUILTIN.date) + ' (not live yet)' };
+}
+function fxDate(iso) { const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
+const yen = n => '¥' + Math.round(n).toLocaleString('en-US');
+const sgd = n => 'S$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const FX_LIST = [100, 300, 500, 1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000];
+function renderMoney() {
+  main.innerHTML = `<section aria-labelledby="h-money">
+    <div class="dayhead"><div class="hanko" aria-hidden="true" lang="ja">円</div><div class="dh-text"><div class="eyebrow">Yen ↔ Singapore dollars</div><h2 id="h-money">Money</h2></div></div>
+    <div class="tr-box">
+      <p class="fx-rate" id="fxRate"></p>
+      <div class="fx-row"><span class="fx-cur" id="fxIn"></span><input id="fxAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount">
+        <button class="fx-swap" id="fxSwap" type="button" aria-label="Switch direction">⇄</button></div>
+      <p class="fx-out" id="fxOut" aria-live="polite">–</p>
+    </div>
+    <h3 class="tr-group">Quick prices</h3>
+    <table class="fx-table" id="fxTable"></table>
+    <div class="tr-box fx-own" style="margin-top:16px">
+      <h3>Use your own rate</h3>
+      <p>For example the rate from your money changer or card. Type S$ per ¥100.</p>
+      <div class="fx-row"><span class="fx-cur">S$</span><input id="fxMineIn" type="text" inputmode="decimal" placeholder="e.g. 0.85" aria-label="S$ per 100 yen"><span>per ¥100</span></div>
+      <button class="fx-link" id="fxLive" type="button">Go back to the live rate</button>
+    </div>
+    <p class="route-note" style="text-align:left;margin-top:10px">Estimates only. Your card or money changer will use a slightly different rate and may add fees.</p>
+    <div class="daynav"><button data-v="talk">← Translate</button></div>
+  </section>`;
+  const amt = document.getElementById('fxAmt'), mineIn = document.getElementById('fxMineIn');
+  const m = lsGet('kansai-fx-mine'); if (m) mineIn.value = m;
+  amt.addEventListener('input', fxUpdate);
+  document.getElementById('fxSwap').addEventListener('click', () => {
+    const out = fxCalc();
+    fxDir = fxDir === 'jpy' ? 'sgd' : 'jpy';
+    amt.value = out == null ? '' : (fxDir === 'jpy' ? String(Math.round(out)) : out.toFixed(2));
+    fxUpdate(); amt.focus();
+  });
+  mineIn.addEventListener('input', () => {
+    const v = parseFloat(mineIn.value.replace(/,/g, ''));
+    if (v > 0) lsSet('kansai-fx-mine', String(v)); else { try { localStorage.removeItem('kansai-fx-mine'); } catch (e) {} }
+    fxUpdate();
+  });
+  document.getElementById('fxLive').addEventListener('click', () => {
+    try { localStorage.removeItem('kansai-fx-mine'); } catch (e) {}
+    mineIn.value = ''; fxUpdate(); fxFetch();
+  });
+  fxUpdate(); fxFetch();
+}
+function fxCalc() {
+  const el = document.getElementById('fxAmt'); if (!el) return null;
+  const v = parseFloat(el.value.replace(/[,¥$\s]/g, ''));
+  if (!(v >= 0)) return null;
+  const r = fxNow().r;
+  return fxDir === 'jpy' ? v * r : v / r;
+}
+function fxUpdate() {
+  const rateEl = document.getElementById('fxRate'); if (!rateEl) return;
+  const now = fxNow();
+  rateEl.innerHTML = `<b>¥100 = ${sgd(100 * now.r)}</b> · ${esc(now.label)}`;
+  document.getElementById('fxIn').textContent = fxDir === 'jpy' ? '¥' : 'S$';
+  document.getElementById('fxAmt').placeholder = fxDir === 'jpy' ? 'Type yen, e.g. 3300' : 'Type S$, e.g. 20';
+  const out = fxCalc();
+  document.getElementById('fxOut').textContent = out == null ? '–' : '≈ ' + (fxDir === 'jpy' ? sgd(out) : yen(out));
+  document.getElementById('fxTable').innerHTML = FX_LIST.map(n => `<tr><td>${yen(n)}</td><td>${sgd(n * now.r)}</td></tr>`).join('');
+}
+let fxFetching = false;
+function fxFetch() {
+  if (fxFetching || (navigator.onLine === false)) return;
+  const sv = fxSaved();
+  const today = new Date().toISOString().slice(0, 10);
+  if (sv && sv.fetched === today) return;
+  fxFetching = true;
+  fetch('https://open.er-api.com/v6/latest/JPY')
+    .then(r => r.json()).then(d => {
+      const r = d && d.rates && d.rates.SGD;
+      if (!(r > 0)) throw new Error('no rate');
+      return { r, date: new Date(d.time_last_update_unix * 1000).toISOString().slice(0, 10) };
+    })
+    .catch(() => fetch('https://api.frankfurter.dev/v1/latest?from=JPY&to=SGD').then(r => r.json())
+      .then(d => { const r = d && d.rates && d.rates.SGD; if (!(r > 0)) throw new Error('no rate'); return { r, date: d.date }; }))
+    .then(x => { lsSet('kansai-fx', JSON.stringify({ r: x.r, date: x.date, fetched: today })); fxUpdate(); })
+    .catch(() => {})
+    .finally(() => { fxFetching = false; });
+}
 const mapURL = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -596,7 +810,9 @@ function buildStrip() {
     `<button class="chip" role="tab" id="tab-${d.id}" data-v="${d.id}" style="--c: var(${d.c})" aria-selected="false">
        <span class="dsub">${d.dow} <span lang="ja">${KANJI[d.dow]}</span></span><span class="dnum">${d.num}</span><span class="dsub city">${esc(d.city)}</span>
      </button>`).join('') +
-    `<button class="chip prep" role="tab" id="tab-prep" data-v="prep" aria-selected="false"><span class="dsub">Before</span><span class="dnum">To-do</span><span class="dsub">you go</span></button>`;
+    `<button class="chip prep" role="tab" id="tab-prep" data-v="prep" aria-selected="false"><span class="dsub">Before</span><span class="dnum">To-do</span><span class="dsub">you go</span></button>` +
+    `<button class="chip prep" role="tab" id="tab-talk" data-v="talk" aria-selected="false"><span class="dsub" lang="ja">日本語</span><span class="dnum">Translate</span><span class="dsub">phrases</span></button>` +
+    `<button class="chip prep" role="tab" id="tab-money" data-v="money" aria-selected="false"><span class="dsub">¥ → S$</span><span class="dnum">Money</span><span class="dsub">convert</span></button>`;
   strip.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) go(b.dataset.v); });
 }
 
@@ -662,6 +878,7 @@ function renderDay(d) {
       </div>
       ${FUN[d.id] ? `<aside class="fun"><h3>Fun fact</h3><p>${esc(FUN[d.id])}</p></aside>` : ''}
       ${routeHTML}
+      ${weatherHTML(d)}
       <ol class="stops">${rows}</ol>
       ${photosHTML(d)}
       ${d.notes ? `<div class="notes"><h3><span class="jp" lang="ja">メモ</span>Notes</h3><ul>${d.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
@@ -680,13 +897,15 @@ function renderPrep() {
       const done = whoTicked(key).length > 0;
       return `<li class="${done ? 'done' : ''}">${tickBtn(key, b)}<div class="ptext"><b>${esc(b)}</b><span>${esc(s)}</span></div>${whoHTML(key)}</li>`; }).join('')}</ul>`).join('')}
     <p class="route-note" style="text-align:left;margin-top:10px">A to-do item counts as done when anyone in the group ticks it.</p>
-    <div class="daynav"><button data-v="d12">← Back to Sat 12</button></div>
+    <div class="daynav"><button data-v="d12">← Back to Sat 12</button><button data-v="talk">Translate →</button></div>
   </section>`;
 }
 
 main.addEventListener('click', e => {
   const t = e.target.closest('.tick');
   if (t) { toggle(t.dataset.k); return; }
+  const ph = e.target.closest('.phrase');
+  if (ph) { const [gi, ii] = ph.dataset.ph.split(':'); showPhrase(...PHRASES[gi].items[ii]); return; }
   const nb = e.target.closest('.daynav button');
   if (nb && nb.dataset.v) { go(nb.dataset.v); window.scrollTo(0, 0); }
 });
@@ -700,7 +919,7 @@ pickerWrap.addEventListener('click', e => {
 meBtn.addEventListener('click', () => { pickerOpen = !pickerOpen; renderPicker(); });
 
 let current = null;
-const VIEWS = DAYS.map(d => d.id).concat(['prep']);
+const VIEWS = DAYS.map(d => d.id).concat(['prep', 'talk', 'money']);
 const prevBtn = document.getElementById('prevDay');
 const nextBtn = document.getElementById('nextDay');
 function toDayTop() {
@@ -716,7 +935,7 @@ function render(v) {
   prevBtn.disabled = vi <= 0;
   nextBtn.disabled = vi >= VIEWS.length - 1;
   strip.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-selected', c.dataset.v === v ? 'true' : 'false'));
-  if (v === 'prep') renderPrep(); else renderDay(DAYS.find(d => d.id === v));
+  if (v === 'prep') renderPrep(); else if (v === 'talk') renderTalk(); else if (v === 'money') renderMoney(); else renderDay(DAYS.find(d => d.id === v));
 }
 function go(v) {
   if (location.hash !== '#' + v) location.hash = v; else render(v);
