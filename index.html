@@ -199,6 +199,8 @@ ol.stops { list-style: none; margin: 0; padding: 8px 14px; display: grid; backgr
 .transit .name { font-weight: 500; color: var(--muted); }
 .transit .time { font-weight: 500; color: var(--muted); }
 .desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.stop.red .time, .stop.red .name, .stop.red .desc { color: var(--shu); }
+.stop.red .name { font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .map { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .map svg { width: 13px; height: 13px; flex: 0 0 auto; }
@@ -297,22 +299,22 @@ const DAYS = [
   stops:[
    {t:"Morning", n:"Slow start and breakfast", d:"Sleep in after the overnight flight. Breakfast near the hotel."},
    {t:"11:00am", n:"Check out, move to Sotetsu Fresa Inn", d:"Check-out by 11am. Hotel shuttle to JR Sannomiya (book on 12 Dec), then walk to the Sotetsu Fresa Inn. Leave bags at the front desk.", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
-   {t:"11:30am", n:"Ikuta Shrine", d:"Kobe's oldest shrine, a few minutes' walk from the hotel. Moved here from 12 Dec.", q:"Ikuta Shrine Kobe"},
-   {t:"12:15pm", n:"Lunch", d:"Somewhere near Sannomiya or Motomachi."},
-   {t:"1:15pm", n:"Kobe Nominoichi flea market", d:"Motomachi 4-chome. Hanshin Line from Sannomiya to Nishi-Motomachi, about 5 min.", q:"Motomachi 4-chome shopping street Kobe", tag:"check"},
-   {t:"3:15pm", n:"Lima Coffee", d:"Sakaemachi-dori 3-2-6, a few minutes east.", q:"LIMA COFFEE 神戸市中央区栄町通3-2-6"},
-   {t:"4:00pm", n:"Nankinmachi (Chinatown)", d:"Snacks, such as pork buns at Roshoki. Then walk through the Former Foreign Settlement.", q:"Nankinmachi Kobe", ql:"Nankinmachi", more:[["Roshoki","Roshoki Kobe Nankinmachi"],["Former Settlement","Kobe Former Foreign Settlement"]]},
-   {t:"5:00pm", n:"Motomachi shopping street", d:"Covered arcade running east–west, good for browsing as it gets dark.", q:"Motomachi shopping street Kobe"},
+   {t:"11:30am", n:"Kobe Nominoichi flea market", d:"Motomachi 4-chome, open 11am–5pm. Hanshin Line from Sannomiya to Nishi-Motomachi, about 5 min.", q:"Motomachi 4-chome shopping street Kobe"},
+   {t:"1:00pm", n:"Lunch", d:"Somewhere near Motomachi."},
+   {t:"2:00pm", n:"Lima Coffee", d:"Sakaemachi-dori 3-2-6, a few minutes east.", q:"LIMA COFFEE 神戸市中央区栄町通3-2-6"},
+   {t:"2:45pm", n:"Nankinmachi (Chinatown)", d:"Snacks, such as pork buns at Roshoki. Then walk through the Former Foreign Settlement.", q:"Nankinmachi Kobe", ql:"Nankinmachi", more:[["Roshoki","Roshoki Kobe Nankinmachi"],["Former Settlement","Kobe Former Foreign Settlement"]]},
+   {t:"3:45pm", n:"Motomachi shopping street", d:"Covered arcade running east–west, good for browsing as it gets dark.", q:"Motomachi shopping street Kobe"},
+   {t:"5:00pm", n:"Ikuta Shrine", d:"Kobe's oldest shrine, a few minutes' walk from the hotel. Moved here from 12 Dec.", q:"Ikuta Shrine Kobe"},
    {t:"6:00pm", n:"Check in at Sotetsu Fresa Inn", q:"Sotetsu Fresa Inn Kobe-Sannomiya"},
    {t:"7:00pm", n:"Dinner at Uobei Sannomiya Kumoi-dori", d:"Conveyor-belt sushi.", q:"Uobei Sannomiya Kumoi-dori"}
   ],
-  notes:["Check the flea market hours."] },
+  notes:["Flea market hours confirmed: 11am–5pm."] },
 
 { id:"d14", num:14, dow:"Mon", city:"Kobe", c:"--kobe", title:"Tor Road, Former Settlement, Otsunaka-dori",
   stay:["Sotetsu Fresa Inn Kobe-Sannomiya","Sotetsu Fresa Inn Kobe-Sannomiya"],
   stops:[
    {t:"8:00am", n:"Breakfast at Nishimura Coffee", d:"Sannomiya branch, opens 8am.", q:"Nishimura Coffee Sannomiya"},
-   {t:"9:00am", n:"Collect Kinosaki train tickets", d:"At JR Sannomiya. Ask if you can board the Hamakaze 1 at Sannomiya, and what time it leaves there.", q:"JR Sannomiya Station"},
+   {t:"9:00am", n:"Collect Kinosaki train tickets", red:1, d:"At JR Sannomiya. Ask if you can board the Hamakaze 1 at Sannomiya, and what time it leaves there.", q:"JR Sannomiya Station"},
    {t:"11:00am", n:"Tor Road and Sannomiya side streets", d:"Haberdashery and Tanagocolotus Kobe (Kensho Bldg).", q:"Tor Road Kobe", ql:"Tor Road", more:[["Tanagocolotus","Tanagocolotus Kobe"]]},
    {t:"12:00pm", n:"Junk Shop", d:"Kitanagasa-dori 3-11-15, just north of Motomachi station.", q:"神戸市中央区北長狭通3-11-15"},
    {t:"12:30pm", n:"Danton and Grapefruit Moon", d:"Walk south under the tracks into the Former Settlement.", q:"DANTON KOBE", ql:"Danton", more:[["Grapefruit Moon","GRAPEFRUIT MOON 神戸元町"]]},
@@ -354,7 +356,8 @@ const DAYS = [
   stay:["Fairfield by Marriott Kyoto Amanohashidate","Fairfield by Marriott Kyoto Amanohashidate"],
   stops:[
    {t:"12:37pm", n:"Train: Kinosaki → Toyooka → Amanohashidate", d:"Relaxed option: leave 12:37pm, change at Toyooka 1:00pm, arrive 2:18pm. Check the timetable before travelling.", tr:1, tag:"check"},
-   {t:"2:18pm", n:"Lockers at Amanohashidate Station", d:"Buy the sightseeing pass.", q:"Amanohashidate Station"},
+   {t:"2:18pm", n:"Lockers at Amanohashidate Station", d:"Leave luggage in the station lockers.", q:"Amanohashidate Station"},
+   {t:"2:25pm", n:"Buy the Amanohashidate and Ine sightseeing pass", red:1, d:"At the station, before heading out. For Amanohashidate today and Ine tomorrow: check that it covers both days."},
    {t:"2:30pm", n:"Late lunch and coffee", d:"Joujou Coffee, near the station.", q:"Amanohashidate Joujou coffee"},
    {t:"3:15pm", n:"Amanohashidate View Land", d:"Panoramic view of the sandbar.", q:"Amanohashidate View Land"},
    {t:"4:15pm", n:"Walk along the sandbar", d:"As far as daylight allows (sunset about 4:50pm).", q:"Amanohashidate sandbar"},
@@ -845,7 +848,7 @@ function renderDay(d) {
     if (s.q) acts.push(mapBtn(s.ql || 'Map', s.q));
     (s.more || []).forEach(([l, q]) => acts.push(mapBtn(l, q)));
     const done = me ? ticksFor(me)[key] : whoTicked(key).length > 0;
-    return `<li class="stop${s.tr ? ' transit' : ''}${done ? ' done' : ''}" style="--c: var(${d.c})">
+    return `<li class="stop${s.red ? ' red' : ''}${s.tr ? ' transit' : ''}${done ? ' done' : ''}" style="--c: var(${d.c})">
       <div class="time">${esc(s.t)}</div>
       <div class="rail" aria-hidden="true"></div>
       <div class="body">
